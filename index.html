@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@100;300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="styles.css?v=20260916174625">
+<link rel="stylesheet" href="styles.css?v=20261104150000">
 <link rel="stylesheet" href="gilded.css?v=20260916174625">
 <link rel="preload" as="image" href="assets/film/white-ascent/lo/f_0001.jpg" fetchpriority="high">
 </head>
@@ -31,7 +31,7 @@
   <div class="mark"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</div>
   <div class="topbar-right">
     <div class="meta">Selected Works · 2026</div>
-    <a class="works-jump" href="#s-closing">Works &#8595;</a>
+    <a class="works-jump" href="#works">Works &#8595;</a>
   </div>
 </header>
 
@@ -42,7 +42,7 @@
      IntersectionObserver — more accurate for a 760vh single-take page. -->
 <nav class="chapter-rail" id="chapterRail">
   <a href="#s-hero" data-act="hero"><span class="num serif">I</span><span class="name">Ascent</span><span class="pct"></span></a>
-  <a href="#s-closing" data-act="closing"><span class="num serif">II</span><span class="name">Contact</span><span class="pct"></span></a>
+  <a href="#works" data-act="closing"><span class="num serif">II</span><span class="name">Contact</span><span class="pct"></span></a>
 </nav>
 
 <main>
@@ -96,6 +96,8 @@
       <div class="foot">&copy; 2026 No4.DesignClub — Selected Works</div>
     </div>
   </div>
+  <!-- 「Works」「II Contact」の着地点（2026-11-04）。位置は styles.css の .act-end を参照 -->
+  <span id="works" class="act-end" aria-hidden="true"></span>
 </section>
 
 </main>

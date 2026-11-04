@@ -1264,3 +1264,10 @@ body.film-page .topbar .works-jump:hover{color:var(--gold)}
    long page, this is the one stop most visitors actually want. */
 body.film-page .side-nav .dot.dot-works{width:9px;height:9px;border-color:var(--gold)}
 
+/* 「Works」「II Contact」の着地点（2026-11-04）。
+   PC幅（901px以上）では最後の場面が画面に固定（.hold が position:fixed）なので、場面の先頭（#s-closing）に
+   着地するとカテゴリ一覧が出る位置（film.overlay.js の localT 0.55〜0.72）まで進まず、さらにスクロールが要った。
+   場面の最後に置いた目印へ着地させる。900px以下は場面が普通に流れ、先頭で一覧が見えるので従来どおり先頭に置く。
+   映像の追従速度（Astra承認の数値）は変えていない＝一覧が出るまで映像の早送り分（約12秒）かかる */
+body.film-page .act-end{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
+@media (min-width:901px){body.film-page .act-end{top:auto;bottom:0}}
