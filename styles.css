@@ -641,6 +641,17 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
   .caps .grid{grid-template-columns:1fr}
   .hero h1{font-size:48px}
 }
+/* 幅374px以下（iPhone SE 初代など）：ロゴと「← All Categories」を1行に収める。375px以上は変えない */
+@media (max-width:374px){
+  .topbar{padding:14px 16px;gap:10px}
+  .topbar .mark{font-size:13px;letter-spacing:.14em;gap:7px}
+  .topbar .mark-icon{height:16px}
+  .topbar .back{letter-spacing:.12em;gap:5px;white-space:nowrap;flex-shrink:0}
+  /* 作品情報（Client／Industry／Year…）の2列：中の長い単語で列が押し広げられ、横に24pxはみ出していた */
+  .case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .case-meta div{padding:16px 14px}
+  .case-meta .v{overflow-wrap:anywhere}
+}
 
 /* ================================================================
    ONE CUT — page-wide scroll continuum (2026-08-16, index.html only)
