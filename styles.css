@@ -115,6 +115,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 }
 .topbar .back:hover{color:var(--gold)}
 .topbar .back span{font-size:13px}
+/* スマホ幅ではロゴと戻るリンクがくっついて2行になるため、文字間を詰めて1行に収める */
+@media (max-width:480px){
+  .topbar .mark{font-size:13px;letter-spacing:.1em;white-space:nowrap}
+  .topbar .back{font-size:9px;letter-spacing:.08em;white-space:nowrap}
+}
 
 /* トップページ限定：hero-noir（暗い写真ヒーロー）に合わせてトップバーを反転 */
 .noir-top .topbar{
@@ -233,6 +238,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 .hero-noir .tag b{color:#fff}
 .hero-noir .rule{background:var(--gold)}
 .hero-noir .rule::before{background:#050505}
+.noir-top .cat-hero .rule::before{background:none}
 /* scroll-cueはボトムフェードで明るくなった位置に乗るため、暗色側ではなく淡色背景向けの配色にする */
 .hero-noir .scroll-cue{color:var(--muted);z-index:2}
 .hero-noir .scroll-cue::before{background:var(--muted)}
