@@ -432,7 +432,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 
 /* ---------- case study (flagship deep-dive, 2026-07-24) ---------- */
 .case-hero{margin-bottom:10px}
-.case-hero .idx{display:block;font-family:var(--serif);font-style:italic;color:var(--gold);font-size:14px;letter-spacing:.24em;margin-bottom:20px}
+.case-hero .idx{margin-bottom:20px}
 .case-hero h3{font-size:clamp(38px,5.6vw,64px);letter-spacing:-.015em;margin-bottom:20px}
 .case-hero .lead{font-size:18px;line-height:1.9;color:var(--muted);max-width:640px}
 .case-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
