@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MERIDIAN CAPITAL — Investment Dashboard</title>
+<title>MERIDIAN CAPITAL — Investment Dashboard</title><link rel="icon" href="../assets/brand/no4-mark.png"><meta property="og:type" content="website"><meta property="og:title" content="MERIDIAN CAPITAL — Investment Dashboard"><meta property="og:url" content="https://no4designclub.github.io/demo/meridian-capital-dashboard.html"><meta property="og:image" content="https://no4designclub.github.io/w/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
   :root{
@@ -19,15 +19,15 @@
     --red:#ff5c7a;
     --text:#e8e6e1;
     --sub:#8a93a6;
-    --serif:'EB Garamond',Georgia,'Times New Roman',serif;
-    --sans:'Noto Sans JP','Yu Gothic UI','Hiragino Sans',sans-serif;
+    --serif:'Bodoni Moda','Zen Old Mincho','Hiragino Mincho ProN',serif;
+    --sans:'Zen Old Mincho','Hiragino Mincho ProN',serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     background:var(--bg);
     color:var(--text);
     font-family:var(--sans);
-    font-weight:300;
+    font-weight:500;
     min-width:1280px;
     overflow-x:auto;
     background-image:
@@ -38,18 +38,18 @@
   }
   .wrap{max-width:1440px;margin:0 auto;padding:48px 40px 80px}
 
-  /* ===== Header ===== */
+  
   header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
   .brand h1{
-    font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:.28em;
+    font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:.28em;
     background:linear-gradient(120deg,#f0e2c4 0%,var(--gold) 45%,#8a6a34 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   }
   .brand p{font-size:11px;letter-spacing:.42em;color:var(--sub);margin-top:6px;text-transform:uppercase}
   .asof{font-size:12px;color:var(--sub);letter-spacing:.12em;text-align:right}
-  .asof b{color:var(--gold);font-weight:400}
+  .asof b{color:var(--gold);font-weight:500}
 
-  /* ===== Section title ===== */
+  
   .sec{margin-top:56px}
   .sec-title{
     font-family:var(--serif);font-size:15px;letter-spacing:.34em;color:var(--gold);
@@ -58,7 +58,7 @@
   .sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(196,151,74,.45),transparent)}
   .sec-title .jp{font-family:var(--sans);font-size:11px;letter-spacing:.2em;color:var(--sub)}
 
-  /* ===== Glass panel base ===== */
+  
   .glass{
     background:var(--panel);
     border:1px solid var(--panel-border);
@@ -72,7 +72,7 @@
       inset 0 1px 0 rgba(255,255,255,.05);
   }
 
-  /* ===== KPI cards (tilt) ===== */
+  
   .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;perspective:1200px}
   .kpi{
     padding:26px 26px 22px;position:relative;overflow:hidden;
@@ -93,7 +93,7 @@
       inset 0 1px 0 rgba(255,255,255,.08);
   }
   .kpi .label{font-size:11px;letter-spacing:.26em;color:var(--sub);text-transform:uppercase;margin-bottom:12px}
-  .kpi .value{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:.02em;line-height:1.1}
+  .kpi .value{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:.02em;line-height:1.1}
   .kpi .delta{font-size:13px;margin-top:10px;letter-spacing:.05em}
   .kpi .glow-line{position:absolute;bottom:0;left:0;right:0;height:2px;
     background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
@@ -109,10 +109,10 @@
   .alloc-mini .row{display:flex;justify-content:space-between;font-size:12.5px}
   .alloc-mini .row span:first-child{color:var(--sub)}
 
-  /* ===== Table ===== */
+  
   table{width:100%;border-collapse:collapse;font-size:13.5px}
   thead th{
-    text-align:right;padding:14px 16px;font-weight:400;font-size:11px;letter-spacing:.18em;
+    text-align:right;padding:14px 16px;font-weight:500;font-size:11px;letter-spacing:.18em;
     color:var(--sub);text-transform:uppercase;border-bottom:1px solid rgba(196,151,74,.22);
   }
   thead th:first-child,thead th:nth-child(2){text-align:left}
@@ -121,20 +121,20 @@
   tbody tr{transition:background .2s}
   tbody tr:hover{background:rgba(196,151,74,.06)}
   .ticker{font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--gold-bright)}
-  .cat-tag{display:inline-block;font-size:10px;letter-spacing:.14em;color:var(--sub);
+  .cat-tag{display:inline-block;font-size:11px;letter-spacing:.14em;color:var(--sub);
     border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:2px 10px;margin-left:10px}
   tfoot td{padding:16px;text-align:right;font-family:var(--serif);font-size:15px;
     border-top:1px solid rgba(196,151,74,.3);color:var(--gold-bright)}
   .empty-note{padding:34px;text-align:center;color:var(--sub);font-size:13px;letter-spacing:.1em}
 
-  /* ===== Progress bars ===== */
+  
   .nisa-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
   .bar-card{padding:24px 28px}
   .bar-card.full{grid-column:1/-1}
   .bar-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
   .bar-head .name{font-size:13px;letter-spacing:.14em}
   .bar-head .nums{font-size:12.5px;color:var(--sub)}
-  .bar-head .nums b{color:var(--text);font-weight:400;font-family:var(--serif);font-size:16px}
+  .bar-head .nums b{color:var(--text);font-weight:500;font-family:var(--serif);font-size:16px}
   .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
   .bar .fill{
     height:100%;border-radius:6px;min-width:0;
@@ -146,28 +146,28 @@
   .bar .fill.purple{background:linear-gradient(90deg,#5648b8,var(--purple),#c3baff);box-shadow:0 0 12px rgba(139,124,246,.55)}
   .bar-pct{font-size:11px;color:var(--sub);margin-top:8px;letter-spacing:.1em}
 
-  /* ===== Charts ===== */
+  
   .chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}
   .chart-card{padding:26px}
   .chart-card h3{font-size:12px;letter-spacing:.22em;color:var(--sub);text-transform:uppercase;margin-bottom:18px}
   .chart-box{position:relative;height:320px}
 
-  /* ===== Reports ===== */
+  
   .report{padding:26px 30px;margin-bottom:18px;position:relative;transition:box-shadow .3s,border-color .3s}
   .report:hover{border-color:rgba(196,151,74,.4);
     box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 30px rgba(196,151,74,.12),inset 0 1px 0 rgba(255,255,255,.06)}
   .report .r-head{display:flex;align-items:baseline;gap:18px;margin-bottom:12px}
   .report .r-date{font-family:var(--serif);font-size:14px;color:var(--gold);letter-spacing:.12em}
-  .report .r-title{font-size:16px;letter-spacing:.06em;font-weight:400}
+  .report .r-title{font-size:16px;letter-spacing:.06em;font-weight:500}
   .report .r-body{font-size:13.5px;line-height:2;color:#c5c9d3}
 
-  /* ===== Goal ===== */
+  
   .goal-card{padding:32px 36px}
   .goal-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
   .goal-top .t{font-size:13px;letter-spacing:.2em;color:var(--sub)}
   .goal-top .v{font-family:var(--serif);font-size:26px;color:var(--gold-bright)}
 
-  /* ===== Reference (details) ===== */
+  
   details{margin-bottom:12px;border-radius:12px;overflow:hidden}
   summary{
     cursor:pointer;padding:16px 22px;font-size:13.5px;letter-spacing:.1em;list-style:none;
@@ -178,11 +178,11 @@
   details[open] summary::before{content:'◆'}
   summary:hover{background:rgba(196,151,74,.07)}
   .ref-body{padding:4px 24px 20px 45px;font-size:13px;line-height:1.95;color:#b9bfcc}
-  .ref-body b{color:var(--gold-bright);font-weight:400}
+  .ref-body b{color:var(--gold-bright);font-weight:500}
 
-  footer{margin-top:70px;text-align:center;font-size:10px;letter-spacing:.4em;color:#3d4557;text-transform:uppercase}
+  footer{margin-top:70px;text-align:center;font-size:11px;letter-spacing:.4em;color:#3d4557;text-transform:uppercase}
 
-  /* ===== Analysis (Valuation / Health / Watchlist) ===== */
+  
   .mode-toggle{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;color:var(--sub);user-select:none}
   .mode-toggle .m-label{transition:color .25s}
   .mode-toggle .m-label.on{color:var(--gold-bright)}
@@ -214,7 +214,7 @@
   .fact-list{list-style:none;margin:10px 0 0}
   .fact-list li{font-size:12.5px;line-height:1.85;color:#b9bfcc;padding-left:16px;position:relative}
   .fact-list li::before{content:'·';position:absolute;left:2px;color:var(--gold)}
-  .fact-list li .v-tag{font-size:10px;letter-spacing:.1em;margin-left:8px;padding:1px 8px;border-radius:10px}
+  .fact-list li .v-tag{font-size:11px;letter-spacing:.1em;margin-left:8px;padding:1px 8px;border-radius:10px}
   .v-tag.cheap{color:var(--green);border:1px solid rgba(61,220,151,.4)}
   .v-tag.expensive{color:var(--red);border:1px solid rgba(255,92,122,.4)}
   .v-tag.neutral{color:var(--sub);border:1px solid rgba(255,255,255,.15)}
@@ -223,10 +223,10 @@
   .metric-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
   .metric-table td:first-child{color:var(--sub);text-align:left;white-space:nowrap}
   .metric-table td:not(:first-child){text-align:right;font-family:var(--serif);font-size:14px}
-  .metric-table .mt-head td{color:var(--sub);font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(196,151,74,.25)}
+  .metric-table .mt-head td{color:var(--sub);font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(196,151,74,.25)}
 
   .range52{margin-top:16px}
-  .range52 .r-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-bottom:6px;letter-spacing:.08em}
+  .range52 .r-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin-bottom:6px;letter-spacing:.08em}
   .range52 .r-track{position:relative;height:6px;border-radius:4px;
     background:linear-gradient(90deg,rgba(61,220,151,.35),rgba(196,151,74,.35),rgba(255,92,122,.35))}
   .range52 .r-dot{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);
@@ -244,12 +244,13 @@
   .spark-zero{stroke:rgba(255,255,255,.18);stroke-width:1;stroke-dasharray:3 3}
 
   .ana-note{font-size:11px;color:var(--sub);letter-spacing:.06em;line-height:1.8;margin-top:18px}
-  .ana-note b{color:var(--gold-bright);font-weight:400}
-  .src-tag{display:inline-block;font-size:10px;letter-spacing:.14em;border-radius:20px;padding:2px 10px;margin-left:10px}
+  .ana-note b{color:var(--gold-bright);font-weight:500}
+  .src-tag{display:inline-block;font-size:11px;letter-spacing:.14em;border-radius:20px;padding:2px 10px;margin-left:10px}
   .src-tag.holding{color:var(--gold-bright);border:1px solid rgba(196,151,74,.45)}
   .src-tag.watchlist{color:var(--blue);border:1px solid rgba(77,163,255,.4)}
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css"></head>
 <body>
 <div class="wrap">
 
@@ -257,80 +258,52 @@
     <div class="brand">
       <h1>MERIDIAN CAPITAL</h1>
       <p>Private Wealth Dashboard</p>
+      <p style="letter-spacing:.04em;text-transform:none;font-size:12px;margin-top:6px">見本です。銘柄・資産額・目標・分析はすべて架空</p>
     </div>
     <div class="asof">DATA AS OF<br><b id="asof-date">—</b></div>
   </header>
 
-  <!-- ============================================================
-       ▼▼▼ データ管理エリア（ここを更新） ▼▼▼
-       キイチ / Kuro はこの <script> 内の定数だけ書き換えればOK。
-       下のUIはすべて自動計算・自動描画される。
-  ============================================================ -->
+  
   <script>
-  // ── 為替レート（米国株の円換算に使用。ここを更新）──
   const USDJPY = 160.0;
-
-  // ── 現金（円。ここを更新）──
   const CASH_JPY = 850000;
-
-  // ── 保有銘柄（ここを更新：1行1銘柄で追加）──
-  // currency:'USD' は avgCost/currentPrice をドルで入力（円換算は自動）
-  // currency:'JPY' は円で入力
-  // category: '個別株' | 'ETF' | '投資信託' など自由（配分グラフに反映）
   const HOLDINGS = [
-    { ticker:'VOO',  name:'Vanguard S&P 500 ETF', category:'ETF',    qty:85, avgCost:480, currentPrice:565, currency:'USD' },
-    { ticker:'TSLA', name:'Tesla, Inc.',          category:'個別株', qty:40, avgCost:310, currentPrice:407.76, currency:'USD' },
+    { ticker:'IDXA', name:'Index 500 ETF（架空）', category:'ETF', qty:120, avgCost:330, currentPrice:392, currency:'USD' },
+    { ticker:'NOVA-X', name:'NOVA Motors（架空）', category:'個別株', qty:120, avgCost:96, currentPrice:124.5, currency:'USD' },
   ];
-
-  // ── ウォッチリスト（保有していないが監視中の銘柄。ここに追記）──
-  // 保有と同じ形式だが qty/avgCost は不要。fetch_financials.py が自動で分析対象に含める。
-  // 例: { ticker:'MSFT', name:'Microsoft Corporation', category:'個別株' },
   const WATCHLIST = [
   ];
-
-  // ── NISA枠 使用額（円・年間／生涯累計。ここを更新）──
   const NISA = {
     tsumitateUsed: 780000,  // つみたて投資枠 今年の使用額（上限 1,200,000）
     growthUsed:    1450000, // 成長投資枠 今年の使用額（上限 2,400,000）
     lifetimeUsed:  3200000, // 生涯投資枠 累計使用額（上限 18,000,000／うち成長枠 12,000,000）
   };
-
-  // ── 資産推移（月次。ここに追記していく）──
-  // 例: { month:'2026-08', total:150000 },
   const HISTORY = [
     { month:'2026-02', total:7200000 },
     { month:'2026-03', total:8350000 },
     { month:'2026-04', total:8900000 },
     { month:'2026-05', total:9850000 },
     { month:'2026-06', total:10600000 },
-    { month:'2026-07', total:11150000 },
+    { month:'2026-07', total:10766800 },
   ];
-
-  // ── 目標（ここを更新：amount 円）──
   const GOAL = { amount: 30000000, targetYear: 2032 };
-
-  // ── クロの分析レポート（ここに追記：新しいものを配列の先頭へ）──
   const REPORTS = [
     {
       date:'2026-07-05',
-      title:'投資方針レビュー',
-      body:'NISA成長投資枠を中心に、米国ETF・米国個別株を軸としたポートフォリオ構成を継続。5〜10年の中長期視点で、コア資産（インデックスETF）とサテライト資産（個別株）を分けて管理する方針を維持。'
+      title:'今月のまとめ',
+      body:'指数連動のETFが全体を支え、個別株が上乗せになった月。配分は目標の範囲内で、入れ替えはなし。（見本の文章です）'
     },
   ];
   </script>
-  <!-- ▲▲▲ データ管理エリアここまで ▲▲▲ ======================== -->
+  
 
-  <!-- ============================================================
-       ▼▼▼ 自動分析データ（fetch_financials.py が書き換える。手動編集しない）▼▼▼
-  ============================================================ -->
-  <!-- AUTO ANALYSIS DATA START -->
+  
+  
 <script>
-// fetch_financials.py が自動生成（手動編集しない）
-const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","stocks":{"VOO":{"status":"unavailable","name":"Vanguard S&P 500 ETF","source":"holding","reason":"FMP無料枠の対象外シンボル（ETF等の個別データはPremium限定）"},"TSLA":{"status":"ok","name":"Tesla, Inc.","source":"holding","sector":"Consumer Cyclical","industry":"Auto - Manufacturers","beta":1.802,"quote":{"price":407.76,"changePct":0.29763,"yearHigh":498.83,"yearLow":297.82,"pos52w":54.7,"marketCap":1531432387200,"priceAvg50":408.5616,"priceAvg200":418.27216},"valuation":{"perTTM":338.7836490528415,"per5yAvg":166.74909328997458,"perSector":82.01154188083659,"pbrTTM":15.677669242174126,"pbr5yAvg":18.22124176479328,"pegTTM":-8.667581670572696,"dcf":18.512914238588927,"dcfGapPct":-95.45985034368528,"targetConsensus":446.11,"targetHigh":540,"targetLow":360,"fcfYieldPct":0.46},"health":{"roeTTM":4.79,"roeSeries":[{"year":"2021","v":18.3},{"year":"2022","v":28.15},{"year":"2023","v":23.95},{"year":"2024","v":9.78},{"year":"2025","v":4.62}],"fcfSeries":[{"year":"2021","v":3483000000},{"year":"2022","v":7552000000},{"year":"2023","v":4357000000},{"year":"2024","v":3581000000},{"year":"2025","v":6220000000}],"fcfMarginSeries":[{"year":"2021","v":6.47},{"year":"2022","v":9.27},{"year":"2023","v":4.5},{"year":"2024","v":3.67},{"year":"2025","v":6.56}],"debtToEquity":0.10972144223646373,"currentRatio":2.043119104809889,"interestCoverage":14.44542772861357,"netDebtToEBITDA":-0.6110880914891854,"totalDebt":8376000000,"equity":82137000000,"cash":16513000000,"revenueCagr5y":15.210225739354444,"epsCagr5y":-9.778708889584031},"zone":{"label":"割高ゾーン","signals":[{"text":"簡易DCF理論値 $19 は現在株価を 95% 下回る（前提条件は非開示のため参考値）","verdict":"expensive"},{"text":"PER(TTM) 338.8倍 は自社5年平均 166.7倍 の 203% の水準","verdict":"expensive"},{"text":"PER(TTM) 338.8倍 vs セクター平均 82.0倍（413%）","verdict":"expensive"}]},"warnings":[]}}};
+const ANALYSIS = {"fetchedAt": "2026-07-11 12:31", "sectorPeDate": "2026-07-11", "stocks": {"IDXA": {"status": "unavailable", "name": "Index 500 ETF（架空）", "source": "holding", "reason": "ETFのため、個別企業の分析は対象外"}, "NOVA-X": {"status": "ok", "name": "NOVA Motors（架空）", "source": "holding", "sector": "Consumer Cyclical", "industry": "Auto - Manufacturers", "beta": 1.2, "quote": {"price": 124.5, "changePct": 0.42, "yearHigh": 148.0, "yearLow": 92.0, "pos52w": 58.0, "marketCap": 84000000000, "priceAvg50": 121.3, "priceAvg200": 116.8}, "valuation": {"perTTM": 31.2, "per5yAvg": 24.8, "perSector": 22.1, "pbrTTM": 4.1, "pbr5yAvg": 3.6, "pegTTM": 2.1, "dcf": 98.4, "dcfGapPct": -21.0, "targetConsensus": 128, "targetHigh": 152, "targetLow": 96, "fcfYieldPct": 2.9}, "health": {"roeTTM": 13.1, "roeSeries": [{"year": "2021", "v": 9.8}, {"year": "2022", "v": 11.2}, {"year": "2023", "v": 12.4}, {"year": "2024", "v": 12.9}, {"year": "2025", "v": 13.1}], "fcfSeries": [{"year": "2021", "v": 1400000000.0}, {"year": "2022", "v": 1700000000.0}, {"year": "2023", "v": 1900000000.0}, {"year": "2024", "v": 2200000000.0}, {"year": "2025", "v": 2400000000.0}], "fcfMarginSeries": [{"year": "2021", "v": 6.1}, {"year": "2022", "v": 6.8}, {"year": "2023", "v": 7.1}, {"year": "2024", "v": 7.6}, {"year": "2025", "v": 7.9}], "debtToEquity": 0.42, "currentRatio": 1.8, "interestCoverage": 11.5, "netDebtToEBITDA": 0.6, "totalDebt": 8600000000.0, "equity": 20500000000.0, "cash": 4200000000.0, "revenueCagr5y": 9.4, "epsCagr5y": 11.2}, "zone": {"label": "割高ゾーン", "signals": [{"text": "簡易DCF理論値 $98 は現在株価を 21% 下回る（架空の数値）", "verdict": "expensive"}, {"text": "PER 31.2倍 は自社5年平均 24.8倍 の 126% の水準", "verdict": "expensive"}, {"text": "PER 31.2倍 vs セクター平均 22.1倍（141%）", "verdict": "expensive"}]}, "warnings": []}}};
 </script>
-<!-- AUTO ANALYSIS DATA END -->
 
-  <!-- 1. 資産サマリー -->
+  
   <section class="sec" style="margin-top:0">
     <div class="sec-title">Portfolio Summary <span class="jp">資産サマリー</span></div>
     <div class="kpi-grid" id="kpi-grid">
@@ -360,7 +333,7 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     </div>
   </section>
 
-  <!-- 2. 保有銘柄一覧 -->
+  
   <section class="sec">
     <div class="sec-title">Holdings <span class="jp">保有銘柄</span></div>
     <div class="glass" style="padding:10px 8px">
@@ -375,7 +348,7 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     </div>
   </section>
 
-  <!-- 2.5 バリュエーション分析（自動更新） -->
+  
   <section class="sec">
     <div class="sec-title" style="align-items:center">
       Valuation Deep-Dive <span class="jp">バリュエーション分析</span>
@@ -399,13 +372,13 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     <div class="ana-note" id="val-note"></div>
   </section>
 
-  <!-- 2.6 財務健全性（自動更新） -->
+  
   <section class="sec">
     <div class="sec-title">Financial Health <span class="jp">財務健全性</span></div>
     <div class="health-grid" id="health-grid"></div>
   </section>
 
-  <!-- 2.7 ウォッチリスト比較（自動更新） -->
+  
   <section class="sec">
     <div class="sec-title">Watchlist Comparison <span class="jp">保有×監視銘柄の横並び比較</span></div>
     <div class="glass" style="padding:10px 8px">
@@ -421,7 +394,7 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     <div class="ana-note">DCF乖離＝簡易DCF理論値が現在株価をどれだけ上回る(+)／下回る(−)か。<b>本テーブルは比較用の事実の並列であり、売買推奨ではない。</b></div>
   </section>
 
-  <!-- 3. NISA枠トラッカー -->
+  
   <section class="sec">
     <div class="sec-title">NISA Tracker <span class="jp">新NISA枠の使用状況</span></div>
     <div class="nisa-grid">
@@ -452,7 +425,7 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     </div>
   </section>
 
-  <!-- 4・5. グラフ -->
+  
   <section class="sec">
     <div class="sec-title">Performance &amp; Allocation <span class="jp">資産推移・配分</span></div>
     <div class="chart-grid">
@@ -467,71 +440,36 @@ const ANALYSIS = {"fetchedAt":"2026-07-11 12:31","sectorPeDate":"2026-07-11","st
     </div>
   </section>
 
-  <!-- 7. 目標トラッキング -->
+  
   <section class="sec">
     <div class="sec-title">Goal Tracking <span class="jp">目標進捗</span></div>
     <div class="glass goal-card">
       <div class="goal-top">
         <span class="t" id="goal-label">TARGET — 未設定</span>
-        <span class="v" id="goal-value">GOAL.amount を設定してください</span>
+        <span class="v" id="goal-value">目標は未設定です</span>
       </div>
       <div class="bar" style="height:14px"><div class="fill" id="goal-bar" style="width:0%"></div></div>
       <div class="bar-pct" id="goal-pct">—</div>
     </div>
   </section>
 
-  <!-- 6. クロの分析レポート -->
+  
   <section class="sec">
-    <div class="sec-title">Kuro's Analysis <span class="jp">クロの分析レポート</span></div>
+    <div class="sec-title">Analyst Note <span class="jp">分析レポート</span></div>
     <div id="reports"></div>
   </section>
 
-  <!-- 8. 税制・注意事項リファレンス -->
-  <section class="sec">
-    <div class="sec-title">Tax &amp; Rules Reference <span class="jp">税制・注意事項（常時参照用）</span></div>
-    <details class="glass">
-      <summary>新NISA制度の枠</summary>
-      <div class="ref-body">
-        つみたて投資枠 <b>年120万円</b>・成長投資枠 <b>年240万円</b>（年間合計最大360万円）。<br>
-        生涯投資枠は <b>1,800万円</b>（うち成長投資枠の上限は <b>1,200万円</b>）。<br>
-        売却すると翌年に簿価ベースで枠が復活する。NISA口座内の売却益・配当は非課税。
-      </div>
-    </details>
-    <details class="glass">
-      <summary>出国税（国外転出時課税）</summary>
-      <div class="ref-body">
-        <b>金融資産の含み益が1億円を超えている</b>状態で日本の非居住者になると、含み益に対して課税される（未実現でも課税対象）。<br>
-        将来の海外移住（ネバダ州等）を視野に入れる場合、資産規模がこのラインに近づく前に出口戦略を検討すること。
-      </div>
-    </details>
-    <details class="glass">
-      <summary>PFIC（米国税務居住者になった場合のリスク）</summary>
-      <div class="ref-body">
-        アメリカの税務居住者になった場合、<b>日本籍の投資信託はPFIC（受動的外国投資会社）として不利な税制の対象</b>になる。<br>
-        このため本ポートフォリオは日本の投資信託を避け、<b>米国籍ETF・米国個別株を優先</b>する方針とする。
-      </div>
-    </details>
-    <details class="glass">
-      <summary>米国株の配当課税</summary>
-      <div class="ref-body">
-        米国株・米国ETFの配当には<b>米国側で10%の源泉徴収税</b>がかかる（NISA口座でも米国側10%は免除されない）。<br>
-        NISAでは日本側の課税は非課税。値上がり益（キャピタルゲイン）には米国側の源泉徴収はない。
-      </div>
-    </details>
-  </section>
+  
+  
 
-  <footer>Meridian Capital — Private &amp; Confidential</footer>
+  <footer>Meridian Capital — Sample</footer>
 </div>
 
 <script>
-/* ============================================================
-   ▼ ここから下は表示ロジック（基本的に触らなくてよい）
-============================================================ */
+
 const fmtJPY = n => '¥' + Math.round(n).toLocaleString('ja-JP');
 const fmtPct = n => (n>=0?'+':'') + n.toFixed(2) + '%';
 const toJPY = (v,cur) => cur==='USD' ? v*USDJPY : v;
-
-// ---- 集計 ----
 const rows = HOLDINGS.map(h=>{
   const value = toJPY(h.qty*h.currentPrice, h.currency);
   const cost  = toJPY(h.qty*h.avgCost, h.currency);
@@ -543,23 +481,17 @@ const totalAssets = totalValue + CASH_JPY;
 const totalPL = totalValue - totalCost;
 const totalPLPct = totalCost>0 ? totalPL/totalCost*100 : 0;
 const plClass = v => v>0?'pos':(v<0?'neg':'flat');
-
-// ---- ヘッダー日付 ----
 document.getElementById('asof-date').textContent =
-  new Date().toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'});
-
-// ---- KPI ----
+  new Date('2026-07-11T12:00:00').toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric'});
 document.getElementById('kpi-total').textContent = fmtJPY(totalAssets);
 const plEl = document.getElementById('kpi-pl');
 plEl.textContent = (totalPL<0?'−':'+') + '¥' + Math.abs(Math.round(totalPL)).toLocaleString('ja-JP');
 plEl.className = 'value ' + plClass(totalPL);
 const plPctEl = document.getElementById('kpi-pl-pct');
-plPctEl.textContent = totalCost>0 ? fmtPct(totalPLPct)+'（対元本）' : '— 投資開始前';
+plPctEl.textContent = totalCost>0 ? fmtPct(totalPLPct)+'（対元本・為替の損益を除く）' : '— 投資開始前';
 plPctEl.className = 'delta ' + plClass(totalPL);
 document.getElementById('kpi-cost').textContent = fmtJPY(totalCost);
 document.getElementById('kpi-count').textContent = rows.filter(r=>r.qty>0).length + ' 銘柄保有中';
-
-// ---- 配分（カテゴリ別 + 現金）----
 const allocMap = {'現金': CASH_JPY};
 rows.forEach(r=>{ if(r.value>0) allocMap[r.category]=(allocMap[r.category]||0)+r.value; });
 const allocEntries = Object.entries(allocMap).filter(([,v])=>v>0);
@@ -570,12 +502,10 @@ if(totalAssets>0){
 }else{
   allocMini.innerHTML = '<div class="row"><span>データなし</span><span>—</span></div>';
 }
-
-// ---- 保有テーブル ----
 const tbody = document.getElementById('holdings-body');
-const active = rows; // 0株の銘柄も雛形として表示
+const active = rows;
 if(active.length===0){
-  tbody.innerHTML = '<tr><td colspan="8" class="empty-note">保有銘柄なし — HOLDINGS 配列に追加してください</td></tr>';
+  tbody.innerHTML = '<tr><td colspan="8" class="empty-note">保有銘柄なし — まだ登録がありません</td></tr>';
 }else{
   tbody.innerHTML = active.map(r=>{
     const unit = r.currency==='USD' ? '$' : '¥';
@@ -596,8 +526,6 @@ if(active.length===0){
      <td class="${plClass(totalPL)}">${totalPL<0?'−':''}¥${Math.abs(Math.round(totalPL)).toLocaleString()}</td>
      <td class="${plClass(totalPL)}">${totalCost>0?fmtPct(totalPLPct):'—'}</td></tr>`;
 }
-
-// ---- NISAバー ----
 function setBar(prefix, used, max){
   const pct = Math.min(used/max*100, 100);
   document.getElementById(prefix+'-num').textContent = fmtJPY(used);
@@ -607,8 +535,6 @@ function setBar(prefix, used, max){
 setBar('tsumitate', NISA.tsumitateUsed, 1200000);
 setBar('growth',    NISA.growthUsed,    2400000);
 setBar('lifetime',  NISA.lifetimeUsed,  18000000);
-
-// ---- 目標 ----
 if(GOAL.amount>0){
   const gp = Math.min(totalAssets/GOAL.amount*100,100);
   document.getElementById('goal-label').textContent = `TARGET ${GOAL.targetYear} — 目標資産`;
@@ -617,21 +543,15 @@ if(GOAL.amount>0){
   document.getElementById('goal-pct').textContent =
     `現在 ${fmtJPY(totalAssets)} ／ 達成率 ${(totalAssets/GOAL.amount*100).toFixed(1)}%`;
 }
-
-// ---- レポート ----
 document.getElementById('reports').innerHTML = REPORTS.map(r=>`
   <div class="glass report">
     <div class="r-head"><span class="r-date">${r.date}</span><span class="r-title">${r.title}</span></div>
     <div class="r-body">${r.body}</div>
   </div>`).join('');
-
-// ---- Chart.js（オフラインでもページ自体は動くようガード）----
 if(typeof Chart !== 'undefined'){
   Chart.defaults.color = '#8a93a6';
-  Chart.defaults.font.family = "'Noto Sans JP','Yu Gothic UI',sans-serif";
+  Chart.defaults.font.family = "'Zen Old Mincho',serif";
   Chart.defaults.font.size = 11;
-
-  // 折れ線：資産推移
   const hc = document.getElementById('historyChart').getContext('2d');
   const grad = hc.createLinearGradient(0,0,0,320);
   grad.addColorStop(0,'rgba(196,151,74,.35)');
@@ -649,8 +569,6 @@ if(typeof Chart !== 'undefined'){
         x:{ grid:{color:'rgba(255,255,255,.05)'} },
         y:{ grid:{color:'rgba(255,255,255,.05)'}, ticks:{callback:v=>'¥'+v.toLocaleString()} } } }
   });
-
-  // ドーナツ：配分
   const palette = ['#c4974a','#4da3ff','#8b7cf6','#3ddc97','#ff5c7a','#e8c98a'];
   const hasAlloc = allocEntries.length>0;
   new Chart(document.getElementById('allocChart'),{
@@ -664,8 +582,6 @@ if(typeof Chart !== 'undefined'){
         tooltip:{ enabled:hasAlloc, callbacks:{ label:c=>`${c.label}: ${fmtJPY(c.parsed)} (${(c.parsed/totalAssets*100).toFixed(1)}%)` } } } }
   });
 }
-
-// ---- KPIカード tilt（CSS疑似3D）----
 document.querySelectorAll('.tilt').forEach(card=>{
   card.addEventListener('mousemove',e=>{
     const r = card.getBoundingClientRect();
@@ -676,30 +592,22 @@ document.querySelectorAll('.tilt').forEach(card=>{
   card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
 });
 
-/* ============================================================
-   ▼ 自動分析セクション（ANALYSIS は fetch_financials.py が自動生成）
-   方針：事実（数値）と解釈を分けて表示する。断定的な売買推奨は出さない。
-============================================================ */
 (function(){
   const AN = (typeof ANALYSIS !== 'undefined') ? ANALYSIS : null;
   const valGrid = document.getElementById('val-grid');
   const healthGrid = document.getElementById('health-grid');
   const watchBody = document.getElementById('watch-body');
-
-  // ---- シンプル／アドバンスド切替（記憶はlocalStorage・file://で使えなくても動作）----
   function setMode(adv){
     document.body.classList.toggle('mode-adv', adv);
     document.getElementById('lbl-simple').classList.toggle('on', !adv);
     document.getElementById('lbl-adv').classList.toggle('on', adv);
-    try{ localStorage.setItem('kiichi-view-mode', adv ? 'adv' : 'simple'); }catch(e){}
+    try{ localStorage.setItem('meridian-demo-view-mode', adv ? 'adv' : 'simple'); }catch(e){}
   }
   document.getElementById('mode-switch').addEventListener('click',
     ()=> setMode(!document.body.classList.contains('mode-adv')));
   let saved = 'simple';
-  try{ saved = localStorage.getItem('kiichi-view-mode') || 'simple'; }catch(e){}
+  try{ saved = localStorage.getItem('meridian-demo-view-mode') || 'simple'; }catch(e){}
   setMode(saved === 'adv');
-
-  // ---- helpers ----
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fx  = (v,d=1) => (v==null || isNaN(v)) ? '—' : Number(v).toFixed(d);
   const fB  = v => (v==null) ? '—' : (v>=0?'':'−') + '$' + (Math.abs(v)/1e9).toFixed(1) + 'B';
@@ -712,8 +620,6 @@ document.querySelectorAll('.tilt').forEach(card=>{
     '割高ゾーン':'複数の指標が、現在の株価が理論値・過去水準より<b>高め</b>であることを示している。将来の成長期待が価格に織り込まれている状態＝安全域は薄い。',
     '判定材料不足':'判定に使える指標が不足している（データ欠損）。「分からない」は保留でよい。'
   };
-
-  // ---- SVGスパークライン ----
   function spark(series, unit){
     if(!series || series.length < 2) return '<svg></svg>';
     const W=180, H=30, vals=series.map(p=>p.v);
@@ -742,16 +648,14 @@ document.querySelectorAll('.tilt').forEach(card=>{
   const order=[...HOLDINGS.map(h=>h.ticker),...WATCHLIST.map(w=>w.ticker)].filter((t,i,a)=>a.indexOf(t)===i);
   const hasData = AN && AN.fetchedAt && AN.stocks && Object.keys(AN.stocks).length>0;
   if(!hasData){
-    const msg='<div class="glass" style="grid-column:1/-1"><div class="empty-note">fetch_financials.py を実行すると、ここに自動分析が表示されます</div></div>';
+    const msg='<div class="glass" style="grid-column:1/-1"><div class="empty-note">データの取得後に、ここへ分析が表示されます</div></div>';
     valGrid.innerHTML=msg; healthGrid.innerHTML=msg;
     watchBody.innerHTML='<tr><td colspan="11" class="empty-note">データ未取得</td></tr>';
     return;
   }
   document.getElementById('val-note').innerHTML =
-    `データ取得: <b>${AN.fetchedAt}</b>（Financial Modeling Prep）・セクターPER基準日: ${AN.sectorPeDate||'—'}。<br>
+    `データ取得: <b>${AN.fetchedAt}</b>（架空のデータ）・セクターPER基準日: ${AN.sectorPeDate||'—'}。<br>
      本セクションは<b>事実（数値）とフレームワークに基づく解釈を分けて表示</b>するものであり、断定的な売買推奨は行わない。DCFは前提次第で大きく変わる参考値。`;
-
-  // ---- 1. Valuation Deep-Dive ----
   valGrid.innerHTML = order.map(t=>{
     const s=AN.stocks[t];
     if(!s) return '';
@@ -781,17 +685,15 @@ document.querySelectorAll('.tilt').forEach(card=>{
           <tr class="mt-head"><td>指標</td><td>現在(TTM)</td><td>自社5年平均</td><td>セクター平均</td></tr>
           <tr><td>PER</td><td>${fx(v.perTTM)}</td><td>${fx(v.per5yAvg)}</td><td>${fx(v.perSector)}</td></tr>
           <tr><td>PBR</td><td>${fx(v.pbrTTM)}</td><td>${fx(v.pbr5yAvg)}</td><td>—</td></tr>
-          <tr><td>PEG</td><td>${fx(v.pegTTM,2)}</td><td colspan="2" style="font-family:var(--sans);font-size:11px;color:var(--sub)">1未満=割安・2超=割高の示唆（Lynch）</td></tr>
+          <tr><td>PEG</td><td>${fx(v.pegTTM,2)}</td><td colspan="2" style="font-family:var(--sans);font-size:11px;color:var(--sub)">1未満=割安・2超=割高の目安</td></tr>
           <tr><td>簡易DCF理論値</td><td>$${fx(v.dcf,0)}</td><td colspan="2" class="${v.dcfGapPct>0?'pos':'neg'}">株価との乖離 ${fPc(v.dcfGapPct,0)}</td></tr>
           <tr><td>アナリスト目標(参考)</td><td>$${fx(v.targetConsensus,0)}</td><td colspan="2" style="font-family:var(--sans);font-size:11px;color:var(--sub)">レンジ $${fx(v.targetLow,0)}〜$${fx(v.targetHigh,0)}</td></tr>
           <tr><td>FCF利回り</td><td>${fx(v.fcfYieldPct,2)}%</td><td colspan="2"></td></tr>
         </table>
-        <div class="ana-note">簡易DCFはFMP算出値（成長率・割引率の前提は非開示）。<b>前提が変われば大きく動く参考値</b>として扱う。</div>
+        <div class="ana-note">簡易DCFは説明用の架空の試算。<b>前提が変われば大きく動く参考値</b>として扱う。</div>
       </div>
     </div>`;
   }).join('');
-
-  // ---- 2. Financial Health ----
   const okStocks=order.map(t=>[t,AN.stocks[t]]).filter(([,s])=>s&&s.status==='ok');
   if(okStocks.length===0){
     healthGrid.innerHTML='<div class="glass" style="grid-column:1/-1"><div class="empty-note">財務データを取得できた銘柄がありません</div></div>';
@@ -825,14 +727,11 @@ document.querySelectorAll('.tilt').forEach(card=>{
         </div>
       </div>`;
     }).join('');
-    // adv-onlyのspark-rowはflex表示が必要なので、モード切替時に上書き
     const fixAdvRows=()=>{document.querySelectorAll('.spark-row.adv-only').forEach(el=>{
       el.style.display=document.body.classList.contains('mode-adv')?'flex':'none';});};
     document.getElementById('mode-switch').addEventListener('click',fixAdvRows);
     fixAdvRows();
   }
-
-  // ---- 3. Watchlist比較テーブル ----
   watchBody.innerHTML = order.map(t=>{
     const s=AN.stocks[t];
     if(!s) return '';
@@ -859,5 +758,5 @@ document.querySelectorAll('.tilt').forEach(card=>{
   }).join('');
 })();
 </script>
-</body>
+<a data-back href="../category-dashboard.html#s-work-02" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;background:#050506f2;color:#f5f4f1;border:1px solid #f5f4f166;font:500 14px/1 'Zen Old Mincho','Hiragino Mincho ProN',serif;letter-spacing:.04em;text-decoration:none">&#8592; 戻る</a><script src="../back.js"></script></body>
 </html>

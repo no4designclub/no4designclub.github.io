@@ -15,8 +15,8 @@
   --muted:#585148;
   --faint:#a19a8c;
   --line:rgba(33,29,24,.10);
-  --serif:'Fraunces','Times New Roman','YuMincho','Yu Mincho',serif;
-  --sans:'Zen Kaku Gothic New','Noto Sans JP','Hiragino Kaku Gothic ProN','Yu Gothic',-apple-system,sans-serif;
+  --serif:'Bodoni Moda','Zen Old Mincho','Hiragino Mincho ProN',serif;
+  --sans:'Zen Old Mincho','Zen Old Mincho','Hiragino Mincho ProN','Yu Mincho',serif;
   --maxw:1200px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -25,7 +25,7 @@ body{
   background:var(--bg);
   color:var(--text);
   font-family:var(--sans);
-  font-weight:400;
+  font-weight:500;
   line-height:1.75;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
@@ -79,7 +79,7 @@ body::before{
 .serif{font-family:var(--serif)}
 .eyebrow{
   font-family:var(--sans);
-  font-weight:400;
+  font-weight:500;
   font-size:11px;
   letter-spacing:.42em;
   text-transform:uppercase;
@@ -173,7 +173,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 }
 .hero .tag{
   margin-top:40px;max-width:640px;
-  font-size:clamp(15px,1.4vw,18px);font-weight:400;color:var(--muted);
+  font-size:clamp(15px,1.4vw,18px);font-weight:500;color:var(--muted);
   line-height:1.9;
 }
 .hero .tag b{color:var(--text);font-weight:500}
@@ -287,7 +287,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15}
 /* ---------- category pages: dark noir treatment (2026-08-29) ---------- */
 body.noir-top .cat-hero{
   background-image:linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,.72) 60%,rgba(5,5,5,.92)),
-                    url('assets/hero/works_bg_corridor_notext.jpg');
+                    none;
   background-size:cover;background-position:center;
 }
 body.noir-top .cat-hero .no{color:var(--gold)}
@@ -317,7 +317,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .dark-journey{position:relative;overflow:hidden}
 .dark-journey::before{
   content:"";position:absolute;inset:0;z-index:0;
-  background-image:url('assets/hero/works_bg_corridor_notext.jpg');
+  background-image:none;
   background-size:cover;background-position:center top;
 }
 
@@ -331,7 +331,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .statement .grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:56px;align-items:start}
 .statement .eyebrow{display:block;margin-bottom:18px}
 .statement .k{font-family:var(--serif);font-size:26px;line-height:1.4;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.7)}
-.statement p{font-size:19px;line-height:2.05;font-weight:400;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.statement p{font-size:19px;line-height:2.05;font-weight:500;color:var(--cream);text-shadow:0 2px 14px rgba(0,0,0,.75)}
 .statement p + p{margin-top:40px}
 .statement p .g,.statement .k .g{color:var(--gold);font-family:var(--serif);font-style:italic;font-weight:500}
 
@@ -379,7 +379,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .cat-card .n{font-family:var(--serif);font-style:italic;color:var(--gold-hi);font-size:15px;margin-bottom:26px}
 .cat-card h3{font-family:var(--serif);font-size:clamp(26px,2.4vw,32px);font-weight:500;letter-spacing:.01em;margin-bottom:14px;color:var(--cream)}
 .cat-card p{
-  font-size:13.5px;color:#e5e2da;font-weight:400;line-height:2.15;flex:1;
+  font-size:13.5px;color:#e5e2da;font-weight:500;line-height:2.15;flex:1;
 }
 .cat-card .meta-row{
   margin-top:22px;display:flex;align-items:center;justify-content:space-between;
@@ -404,14 +404,14 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .tag-pill{
   font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
   border:1px solid var(--gold-line);border-radius:2px;padding:5px 11px;
-  font-weight:400;background:rgba(0,0,0,.4);
+  font-weight:500;background:rgba(0,0,0,.4);
 }
 .tag-pill.muted{color:var(--muted);border-color:var(--line)}
 .tag-pill.gold-tag{background:var(--gold);color:#fff;border-color:var(--gold)}
 .work h3{font-size:clamp(30px,4vw,46px);letter-spacing:-.01em}
-.work .concept{margin-top:12px;font-size:17px;color:var(--muted);font-weight:400;max-width:640px;line-height:1.8}
+.work .concept{margin-top:12px;font-size:17px;color:var(--muted);font-weight:500;max-width:640px;line-height:1.8}
 .work ul{list-style:none;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:8px 34px;max-width:760px}
-.work li{position:relative;padding-left:20px;font-size:14px;color:var(--text);font-weight:400;line-height:1.7}
+.work li{position:relative;padding-left:20px;font-size:14px;color:var(--text);font-weight:500;line-height:1.7}
 .work li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--gold)}
 .work li.note{color:var(--faint)}
 .work li.note::before{background:var(--faint)}
@@ -508,7 +508,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
   margin-left:14px;font-size:11px;letter-spacing:.12em;color:var(--faint);
   font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.chrome .url b{color:var(--muted);font-weight:400}
+.chrome .url b{color:var(--muted);font-weight:500}
 .viewport{
   overflow-y:auto;overscroll-behavior:contain;
   background:#111;
@@ -578,7 +578,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .cap-cell{background:var(--bg);padding:38px 30px;min-height:210px;display:flex;flex-direction:column}
 .cap-cell .n{font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:15px;margin-bottom:22px}
 .cap-cell h4{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:.01em;margin-bottom:12px}
-.cap-cell p{font-size:13px;color:var(--muted);font-weight:400;line-height:1.85}
+.cap-cell p{font-size:13px;color:var(--muted);font-weight:500;line-height:1.85}
 
 /* ---------- process ---------- */
 .process{padding:120px 0;text-align:center;position:relative}
@@ -590,7 +590,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
 .process .eyebrow{display:block;margin-bottom:26px}
 .process p{
   font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);line-height:1.5;
-  max-width:900px;margin:0 auto;color:var(--cream);font-weight:400;
+  max-width:900px;margin:0 auto;color:var(--cream);font-weight:500;
 }
 .process p .g{color:var(--gold);font-style:italic}
 .process .fine{font-family:var(--sans);font-size:13px;color:var(--cream-2);margin-top:34px;letter-spacing:.04em}
@@ -611,7 +611,7 @@ body.noir-top .chrome .url b{color:rgba(245,244,241,.6)}
   margin-top:46px;display:inline-flex;flex-direction:column;gap:6px;
   font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-2);
 }
-.closing .contact b{color:var(--gold);font-weight:400;letter-spacing:.24em}
+.closing .contact b{color:var(--gold);font-weight:500;letter-spacing:.24em}
 .foot{margin-top:80px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#b3a58f}
 
 /* ---------- back link (bottom, category pages) ---------- */
@@ -688,7 +688,7 @@ body.stage-live .closing::after{
 .stage-plate-journey{
   position:fixed;left:0;top:-15vh;width:100%;height:130vh;z-index:0;
   pointer-events:none;opacity:0;
-  background-image:url('assets/refs_v2/pull_journey_pillar.png');
+  background-image:none;
   background-size:cover;background-position:center top;
   will-change:transform,opacity;
 }
@@ -901,9 +901,9 @@ html.has-fine-cursor .browser,html.has-fine-cursor .phone,html.has-fine-cursor .
 }
 .atl-pillar .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .atl-pillar h3{font-size:clamp(25px,3.2vw,36px);letter-spacing:.01em;color:var(--cream)}
-.atl-pillar .concept{margin-top:12px;font-size:15.5px;color:rgba(245,244,241,.7);font-weight:400;max-width:640px;line-height:1.85}
+.atl-pillar .concept{margin-top:12px;font-size:15.5px;color:rgba(245,244,241,.7);font-weight:500;max-width:640px;line-height:1.85}
 .atl-pillar ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 34px;max-width:720px}
-.atl-pillar li{position:relative;padding-left:20px;font-size:13px;color:rgba(245,244,241,.82);font-weight:400;line-height:1.7}
+.atl-pillar li{position:relative;padding-left:20px;font-size:13px;color:rgba(245,244,241,.82);font-weight:500;line-height:1.7}
 .atl-pillar li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--gold)}
 .atl-pillar .live-link{margin-top:22px}
 .atl-pillar.featured{border-left:2px solid var(--gold);padding-left:26px;margin-left:-27px}
@@ -986,7 +986,7 @@ html.has-fine-cursor .browser,html.has-fine-cursor .phone,html.has-fine-cursor .
 
 /* ---------- 08 capacity ---------- */
 .atl-capacity p{max-width:640px;margin:0 auto}
-.atl-capacity p+p{margin-top:22px;font-family:var(--sans);font-size:15px;color:var(--cream-2);font-weight:400}
+.atl-capacity p+p{margin-top:22px;font-family:var(--sans);font-size:15px;color:var(--cream-2);font-weight:500}
 .atl-capacity .g{color:var(--gold);font-style:italic}
 
 /* ---------- 09 gold closing CTA ---------- */
@@ -1019,272 +1019,3 @@ html.has-fine-cursor .browser,html.has-fine-cursor .phone,html.has-fine-cursor .
 /* ---------- atelier: shared eyebrow/heading bands reuse .band/.statement/.process, dark section spacing tune ---------- */
 .atl-band-tight{padding-bottom:0}
 
-/* ================================================================
-   THE LONG TAKE (2026-08-20, index.html only — body.film-page)
-   Vault design doc: STRATEGY/2026-08-20_NO4サイト全体再設計_一発勝負.md
-   Single fixed canvas (#filmCanvas) is the background for the entire page.
-   Sections no longer own backgrounds — they're scroll-length spacers with a
-   sticky .hold that reuses the existing .hero/.statement/.band/.process/
-   .closing typography rules (unchanged, still shared with atelier.html).
-   Everything below only ever touches body.film-page, so no other page is
-   affected by this block. ================================================ */
-/* §3.5 SAME LIGHT: one token for "the" black — film.js's canvas clears/cuts
-   (fillStyle '#000', 3 call sites) and the plate assets' #050505 edge-fade
-   floor (see regrade script) are pinned to this same value by hand; there's
-   no canvas->CSS-var read path, so keep all three in sync manually if this
-   ever changes. */
-:root{--film-black:#000}
-body.film-page{background:var(--film-black);overflow-x:hidden}
-body.film-page::after{display:none} /* the light-theme gold hairline (body:not(.noir-top)::after) doesn't apply here */
-body.film-page #filmCanvas{
-  position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block;
-  background:var(--film-black);
-}
-/* §depth (2026-08-24): FG plate — alpha-punched foreground layer between the
-   BG film and the DOM text. Fractional z-index keeps it there without
-   renumbering #filmCanvas(0)/main(1). transparent background (not
-   --film-black) since most of this canvas is meant to stay empty — only
-   whatever's drawn onto it (film.fg.js) should ever be opaque. */
-body.film-page #filmFgCanvas{
-  position:fixed;inset:0;z-index:0.5;width:100%;height:100%;display:block;
-  background:transparent;pointer-events:none;
-}
-body.film-page main{position:relative;z-index:1}
-
-/* §1.2 act lengths (desktop) */
-body.film-page #s-hero{min-height:200vh;position:relative}
-body.film-page #s-statement{min-height:130vh;position:relative}
-/* SIX WINDOWS (2026-08-20): run→hold×6→tail needs more room than the old
-   RUN-label+HOLD-grid did — 340vh budgeted per design doc §2.1's 14-segment
-   table (six ~9-14%-localT stops plus entry/tail). Total page height moves
-   860vh -> 990vh. */
-body.film-page #s-categories{min-height:340vh;position:relative}
-body.film-page #s-process{min-height:130vh;position:relative}
-/* design doc specs closing at 90vh, but that's the *unfold* budget, not the
-   section's total height — .hold pins at height:100vh regardless, so any
-   section height <=100vh leaves zero scroll distance for its own RUN/HOLD
-   to play out over (verified: at 90vh, closing's localT was stuck at 1 the
-   instant you arrived — no unfold at all). Total = 100vh pin + 90vh unfold. */
-body.film-page #s-closing{min-height:190vh;position:relative}
-/* bug (found 2026-08-20, mobile QA had never been run until now): these three
-   were set below the 100vh pin floor documented above — statement/process at
-   90vh, closing at 70vh — so on any viewport <=900px wide those three acts had
-   zero scroll distance to unfold over, and closing's start position landed
-   past the page's actual max scroll, making it unreachable entirely (verified:
-   scrolling to the document bottom on a 390x844 viewport left the timeline
-   stuck in 'process' at localT≈0.96, p≈0.9999 — closing never engaged). Same
-   "pin + unfold budget" floor applies here as the desktop rule; budgets are
-   just smaller since mobile scroll gestures cover proportionally more of the
-   viewport per drag. */
-@media (max-width:900px){
-  body.film-page #s-hero{min-height:110vh}
-  body.film-page #s-statement{min-height:120vh}
-  /* mobile doesn't pin/scrub (see .hold's own max-width:900px rule below) —
-     works becomes a normal-flow stack of 6 posters, so its height is
-     whatever content needs, not a scrub budget. */
-  body.film-page #s-categories{min-height:auto}
-  body.film-page #s-process{min-height:120vh}
-  body.film-page #s-closing{min-height:140vh}
-}
-
-/* .hold: the viewport-height stage each act's content plays out in. Reuses
-   .hero/.statement/.band/.process/.closing for their typography (padding
-   here overrides those classes' own padding, which assumed a scrolling-past
-   section rather than a pinned one).
-
-   position:fixed, not sticky (bug found + fixed 2026-08-20 during F2):
-   sticky can only stay pinned for (section min-height - 100vh) of scroll —
-   30vh out of statement's 130vh, 110vh out of works' 210vh, etc. Past that
-   window it un-pins and drifts up with the rest of the page, so by
-   localT≈0.5 the text had already scrolled ~180px above the viewport while
-   every reveal window in film.overlay.js still assumed it was on-screen
-   through localT 0.86+. (Verified with an *instant* scrollTo — the
-   html{scroll-behavior:smooth} at the top of this file had been quietly
-   making manual QA scrolls land mid-animation, which is how this sat
-   unnoticed: a screenshot taken right after scrollTo() was usually still
-   catching an earlier, still-pinned frame.) Fixed + JS-toggled visibility
-   (film.overlay.js sets .is-current on exactly the active act's .hold) pins
-   every act's content for its *entire* localT range instead, matching what
-   the reveal windows actually assume. */
-body.film-page .hold{
-  position:fixed;top:0;left:0;width:100%;height:100vh;min-height:0;
-  display:flex;flex-direction:column;align-items:stretch;justify-content:center;
-  padding:0;visibility:hidden;z-index:2;
-}
-body.film-page .hold.is-current{visibility:visible}
-@media (max-width:900px){
-  body.film-page .hold{position:relative;top:auto;left:auto;width:auto;height:auto;min-height:100vh;visibility:visible}
-}
-
-/* neutralize the old per-section flat black overlays and background image —
-   the canvas underneath already carries the darkness and the picture. */
-body.film-page .statement::after,
-body.film-page .band::after,
-body.film-page .process::after,
-body.film-page .closing::after{
-  display:none;
-}
-body.film-page .hero,
-body.film-page .statement,
-body.film-page .band,
-body.film-page .process,
-body.film-page .closing{
-  background:none;
-}
-
-/* §6.1 rule #2: reveals are localT-driven (film.overlay.js sets opacity/
-   transform/filter inline every frame) — start every revealed element
-   invisible so there's no flash-of-unstyled-visible before JS's first tick. */
-body.film-page .hero .wrap,
-body.film-page .statement .eyebrow,
-body.film-page .statement .k,
-body.film-page .statement p,
-body.film-page .band .eyebrow,
-body.film-page .band h2,
-body.film-page .band .sub,
-body.film-page .closing-index a,
-body.film-page .closing .brand-icon,
-body.film-page .closing .mark,
-body.film-page .closing .tag,
-body.film-page .closing .contact,
-body.film-page .closing .foot{
-  opacity:0;
-}
-body.film-page .hero .wrap{will-change:opacity,transform,filter}
-
-/* §2.2 SIX WINDOWS (2026-08-20): replaces the old RUN-label + HOLD-grid
-   works treatment — see film.cues.js's works act header comment. One
-   .work-station per category, stacked (position:absolute;inset:0) inside
-   .station-layer; film.overlay.js's updateWorks() drives which one is
-   opaque via localT, same possibly-reversible fadeWindow machinery as
-   every other reveal on this page (§6.1 rule #2). */
-body.film-page .station-layer{position:absolute;inset:0;z-index:1}
-body.film-page .work-station{
-  position:absolute;inset:0;z-index:1;pointer-events:none;text-decoration:none;
-}
-body.film-page .work-station.is-active{pointer-events:auto}
-
-/* plate images AND station text (num/word/sub/meta, .st-text and every
-   F7/F8 rule that used to style it) both removed 2026-08-20 — keiichi
-   wants each station pure footage, click-through only, category names
-   living solely in the closing-index now. Everything this comment block
-   used to describe is recoverable from git log if station text comes
-   back. */
-
-/* closing-index (2026-08-20): the old works-index tail moved here wholesale
-   — keiichi wanted PULSE to be the works act's last word, with the category
-   list parked at the very end of the piece instead of mid-scroll. Kept
-   deliberately quiet (small, low-contrast) so it doesn't compete with the
-   centered brand mark — same "one thing wins" instinct as F7's shrink pass.
-   pointer-events follow the .works-index-row precedent: only individual
-   links get pointer-events:auto, and only once actually revealed (inline
-   style from setReveal()), since this sits inside the same sticky .closing
-   viewport as the centered content. */
-body.film-page .closing-index{
-  position:absolute;left:7vw;top:50%;transform:translateY(-50%);z-index:2;
-  display:flex;flex-direction:column;gap:16px;text-align:left;pointer-events:none;
-}
-/* pointer-events is inheritable — the wrapper's :none above would cascade
-   down and permanently block these links too without an explicit :auto
-   here (found via Playwright: computed pointer-events stayed "none" even
-   once setReveal() cleared its own inline override, since clearing to ''
-   just re-exposed the inherited :none, not a magic browser default). JS
-   (setReveal()) still gates it dynamically frame-to-frame via an inline
-   pointer-events:none override while opacity is near zero. */
-body.film-page .closing-index a{
-  display:flex;align-items:baseline;gap:12px;text-decoration:none;
-  pointer-events:auto;
-}
-body.film-page .closing-index .n{font-family:var(--serif);font-style:italic;font-size:11px;color:rgba(245,244,241,.35);width:30px}
-/* matches the closing wordmark's own font (.closing .mark, Fraunces serif)
-   per keiichi's request — was --sans, read as a mismatched second voice
-   sitting right next to "No4.DesignClub" itself. */
-body.film-page .closing-index .w{
-  font-family:var(--serif);font-size:15px;letter-spacing:0;
-  color:rgba(245,244,241,.55);transition:color .25s ease;
-}
-body.film-page .closing-index a:hover .w{color:var(--gold)}
-/* kept visible down to the .hold reflow breakpoint (900px, not
-   chapter-rail's cosmetic 1100px) — with station text gone too (see
-   .work-station comment above), this is now the ONLY place category
-   names/links exist on the page. Mobile-specific repositioning is in the
-   900px block below. */
-
-@media (max-width:900px){
-  /* no pin/scrub on mobile (.hold reverts to normal flow, see above) — six
-     stacked posters instead of a scrubbed run/hold, always visible.
-     updateWorks() early-returns below this width so JS never fights the
-     CSS-forced opacity:1 here. */
-  /* .station-layer/.work-station are position:absolute on desktop (stacked,
-     film.overlay.js picks which is opaque). Absolutely-positioned elements
-     don't contribute to an ancestor's auto height — so without this,
-     .work-station's own min-height:78vh below did nothing and #s-categories
-     collapsed to its 100vh .hold floor with all 6 stations crushed into one
-     viewport (found in Playwright QA: rendered height came back as exactly
-     844px = 100vh, not the ~6x78vh a stacked layout needs). static here lets
-     the six stations stack in normal flow like any other block content. */
-  body.film-page .station-layer{position:static}
-  body.film-page .work-station{
-    position:relative;inset:auto;min-height:78vh;pointer-events:auto;
-  }
-  /* closing-index: from an absolute left-column (desktop, pinned .hold) to
-     a normal-flow centered block ABOVE the brand mark (.wrap comes right
-     after it in the DOM) — the absolute positioning otherwise overlapped
-     .wrap's own centered content once .hold reflows to static (found via
-     Playwright: "04 Brand Film" sitting on top of "存在を、設計する。").
-     This is now the only place mobile visitors can see category names at
-     all (.work-station has none anymore, see above), so it stays visible
-     rather than hiding here the way .chapter-rail does. */
-  body.film-page .closing-index{
-    position:static;transform:none;align-items:center;text-align:center;
-    gap:10px;margin-bottom:36px;
-  }
-  /* localT-gated fadeIn (film.overlay.js) assumes the pinned/scrubbed
-     desktop .hold, where a fixed viewport shows whatever opacity localT
-     currently maps to. On mobile .hold is normal-flow (no pin) and
-     closing-index sits ABOVE .wrap/icon/mark/tag in the DOM, but its
-     reveal window (0.55+) is LATER than theirs (0.16-0.56) — so by the
-     time localT reaches 0.55 the user has already scrolled past this
-     element's fixed document position; it was still opacity:0 while
-     actually in view. Force-visible here instead, same "no pin-scrub
-     feel on mobile" precedent as .work-station's own former override. */
-  /* pointer-events:auto here too, !important — setReveal() still runs on
-     mobile (updateClosing has no <=900px skip, unlike updateWorks) and
-     while localT sits below closing-index's 0.55 reveal window it writes
-     an inline pointer-events:none that would otherwise beat the plain
-     (non-!important) pointer-events:auto in the base rule above. */
-  body.film-page .closing-index a{
-    justify-content:center;pointer-events:auto !important;
-    opacity:1 !important;filter:none !important;transform:none !important;
-  }
-}
-
-/* §6.4 gold discipline: one gold accent per viewport. The shared rules
-   above give several elements --gold by default (fine for the other
-   pages); these overrides pull the extras back to cream for film-page only. */
-body.film-page .hero h1 .club{color:var(--cream)}
-body.film-page .statement p .g{color:var(--cream-2);font-style:italic}
-body.film-page .band .eyebrow{color:var(--cream-2)}
-body.film-page .closing .mark .club{color:var(--cream);text-shadow:none}
-
-/* topbar: mark left, meta+Works-jump grouped right */
-body.film-page .topbar-right{display:flex;align-items:center;gap:22px}
-body.film-page .topbar .works-jump{
-  pointer-events:auto;font-family:var(--sans);
-  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-2);
-  text-decoration:none;transition:color .25s ease;
-}
-body.film-page .topbar .works-jump:hover{color:var(--gold)}
-@media (max-width:600px){body.film-page .topbar .meta{display:none}}
-
-/* side-nav: Works dot gets the emphasis the design doc calls for (§10) —
-   long page, this is the one stop most visitors actually want. */
-body.film-page .side-nav .dot.dot-works{width:9px;height:9px;border-color:var(--gold)}
-
-/* 「Works」「II Contact」の着地点（2026-11-04）。
-   PC幅（901px以上）では最後の場面が画面に固定（.hold が position:fixed）なので、場面の先頭（#s-closing）に
-   着地するとカテゴリ一覧が出る位置（film.overlay.js の localT 0.55〜0.72）まで進まず、さらにスクロールが要った。
-   場面の最後に置いた目印へ着地させる。900px以下は場面が普通に流れ、先頭で一覧が見えるので従来どおり先頭に置く。
-   映像の追従速度（Astra承認の数値）は変えていない＝一覧が出るまで映像の早送り分（約12秒）かかる */
-body.film-page .act-end{position:absolute;left:0;top:0;width:1px;height:1px;pointer-events:none}
-@media (min-width:901px){body.film-page .act-end{top:auto;bottom:0}}

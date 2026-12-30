@@ -1,116 +1,29 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>No4.DesignClub — Selected Works</title>
-<script>document.documentElement.classList.add('js');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@100;300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="styles.css?v=20261104150000">
-<link rel="stylesheet" href="gilded.css?v=20260916174625">
-<link rel="preload" as="image" href="assets/film/white-ascent/lo/f_0001.jpg" fetchpriority="high">
-</head>
-<body class="film-page noir-top">
-
-<!-- THE LONG TAKE (2026-08-20): single fixed canvas is the background for
-     the entire page — no per-section background images, no .dark-journey
-     wrapper. See film.js / film.cues.js / film.layers.js / film.overlay.js. -->
-<canvas id="filmCanvas"></canvas>
-<img id="gildedPoster" src="assets/film/white-ascent/lo/f_0001.jpg" alt="" fetchpriority="high">
-<!-- THE LONG TAKE, in three planes (2026-08-24, Vault: NO4サイト3D化構成案):
-     BG (filmCanvas, above) -> FG (below, alpha-punched foreground plates,
-     pointer-events:none) -> DOM text (main, z-index:1). Occlusion is what
-     reads as depth, not resolution — see film.fg.js. Sits between the two
-     in z-index (styles.css), same size/DPR handling as filmCanvas via a
-     shared resize path. -->
-<canvas id="filmFgCanvas"></canvas>
-
-<header class="topbar">
-  <div class="mark"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</div>
-  <div class="topbar-right">
-    <div class="meta">Selected Works · 2026</div>
-    <a class="works-jump" href="#works">Works &#8595;</a>
-  </div>
-</header>
-
-<!-- ============ CHAPTER RAIL (PC only) ============
-     Replaces the old unnamed side-nav dots (design doc §4.6, modeled on
-     Shopify Editions' always-on chapter index): current act drives directly
-     from film.js's tl.act/tl.localT every frame via film.overlay.js, not an
-     IntersectionObserver — more accurate for a 760vh single-take page. -->
-<nav class="chapter-rail" id="chapterRail">
-  <a href="#s-hero" data-act="hero"><span class="num serif">I</span><span class="name">Ascent</span><span class="pct"></span></a>
-  <a href="#works" data-act="closing"><span class="num serif">II</span><span class="name">Contact</span><span class="pct"></span></a>
-</nav>
-
-<main>
-
-<!-- ============ ACT I — THE APPROACH ============ -->
-<section id="s-hero">
-  <div class="hold hero">
-    <div class="wrap">
-      <div class="no">( N&deg; 04 &nbsp;—&nbsp; Design Studio )</div>
-      <div class="brand-lockup">
-        <img class="brand-icon" src="assets/brand/no4-mark.png" alt="">
-        <h1>No4.
-          <span class="club serif">DesignClub</span>
-        </h1>
-      </div>
-      <div class="rule"></div>
-    </div>
-    <div class="scroll-cue">( Scroll )</div>
-  </div>
-</section>
-
-<!-- ============ ACT II — SIX WINDOWS (2026-08-20: moved ahead of Statement,
-     was ACT III. keiichi wanted the film + works experienced before the PR
-     pitch — see film.cues.js's works act header comment. Old RUN-label +
-     HOLD-card-grid replaced with 6 stations (run→hold×6→tail), each hold
-     surfacing one category as a full-bleed word + a real work "plate." ============ -->
-<section id="s-closing">
-  <div class="hold closing">
-    <!-- moved here from the old works-index tail (2026-08-20): keiichi
-         wanted the works act itself text-free after PULSE, and this list
-         parked at the end of the whole piece instead of mid-scroll. -->
-    <nav class="closing-index" id="closingIndex">
-      <a href="category-lp.html"><span class="n serif">01</span><span class="w">LP</span></a>
-      <a href="category-dashboard.html"><span class="n serif">02</span><span class="w">Dashboard</span></a>
-      <a href="category-app.html"><span class="n serif">03</span><span class="w">App</span></a>
-      <a href="category-film.html"><span class="n serif">04</span><span class="w">Brand Film</span></a>
-      <a href="category-photography.html"><span class="n serif">05</span><span class="w">Photography</span></a>
-      <a href="category-pulse.html"><span class="n serif">06</span><span class="w">PULSE</span></a>
-      <a href="atelier.html" class="ext"><span class="n serif">N&deg;01.5</span><span class="w">NO4 ATELIER.</span></a>
-    </nav>
-    <div class="wrap">
-      <img class="brand-icon" src="assets/brand/no4-mark.png" alt="">
-      <div class="mark serif">No4.
-        <span class="club">DesignClub</span>
-      </div>
-      <p class="tag">存在を、設計する。</p>
-      <div class="contact">
-        <span>No4.DesignClub</span>
-        <b>( Private Preview )</b>
-      </div>
-      <div class="foot">&copy; 2026 No4.DesignClub — Selected Works</div>
-    </div>
-  </div>
-  <!-- 「Works」「II Contact」の着地点（2026-11-04）。位置は styles.css の .act-end を参照 -->
-  <span id="works" class="act-end" aria-hidden="true"></span>
-</section>
-
-</main>
-
-<script src="common.js?v=20260916174625"></script>
-<script src="timeline.js?v=20260916174625"></script>
-<script src="film.cues.js?v=20260916174625"></script>
-<script src="film.curve.js?v=20260916174625"></script>
-<script src="film.cache.js?v=20260916174625"></script>
-<script src="film.detail.js?v=20260916174625"></script>
-<script src="film.layers.js?v=20260916174625"></script>
-<script src="film.fg.js?v=20260916174625"></script>
-<script src="film.js?v=20260916174625"></script>
-<script src="film.overlay.js?v=20260916174625"></script>
-</body>
-</html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>No4.DesignClub — Selected Works</title><meta name="description" content="企画・コピー・デザイン・実装まで、ひとつのチームで。Website、Dashboard、App、Brand Film、Photography、PULSE。存在を、設計する。"><link rel="canonical" href="https://no4designclub.github.io/"><meta property="og:type" content="website"><meta property="og:title" content="No4.DesignClub — Selected Works"><meta property="og:description" content="企画・コピー・デザイン・実装まで、ひとつのチームで。Website、Dashboard、App、Brand Film、Photography、PULSE。存在を、設計する。"><meta property="og:url" content="https://no4designclub.github.io/"><meta property="og:image" content="https://no4designclub.github.io/w/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/brand/no4-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">  <script type="module" crossorigin src="./w/index-CBpxmoOF.js"></script>
+  <link rel="stylesheet" crossorigin href="./w/style-DE5eowUv.css">
+</head><body class="top"><noscript><style>.cue{padding:24px 22px;visibility:visible!important;position:static!important}.road,#play,.rail{display:none!important}[data-in]{opacity:1!important;translate:none!important}</style></noscript>
+<script>addEventListener('error',function(e){if(!window.__ready&&(!e.target||e.target===window||e.target.tagName==='SCRIPT')){window.__fail?__fail(e.message||'script'):document.body.classList.add('flat')}},true)</script>
+<a class="skip" href="#index">Works へ</a><div class="poster" aria-hidden="true"></div><canvas id="c" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<header><a class="mark" href="#top" data-go="0"><img src="./w/mark-lM-yjpMs.png" alt="">No<b>4.</b>DesignClub</a><nav><span class="meta">Selected Works · 2026</span><a class="go" href="#index">Works &#8595;</a><a class="line" href="https://lin.ee/t08TxwO" target="_blank" rel="noopener">LINE</a></nav></header>
+<nav class="rail" aria-label="章"><a href="#top" data-go="0"><i>I</i><span>Ascent</span><em></em></a><a href="#works" data-go=".715"><i>II</i><span>Works</span><em></em></a><a href="#menu" data-go="1.557"><i>III</i><span>Services</span><em></em></a><a href="#contact" data-go="2.983"><i>IV</i><span>Contact</span><em></em></a></nav>
+<main id="top">
+<section class="cue first" data-at="-1,0,.045,.085"><p class="no">( N&deg; 04 &nbsp;&mdash;&nbsp; Design Studio )</p><h1>No4.<span>DesignClub</span></h1></section>
+<p class="scroll cue" data-at="-1,0,.02,.05" aria-hidden="true">( Scroll )</p>
+<section class="cue work" data-at=".655,.69,.75,.78" id="works"><p class="no">( Selected Works &nbsp;&mdash;&nbsp; 01 )</p><h2>Mercer Table</h2><p class="pl"><span>Website</span><span class=on>Client Work</span></p><p class="d">大須の実在店舗。<em>RAW. REAL. UNFILTERED.</em> を掲げるNY Gallery Bistro。ブランディングからSNSまで一貫担当。</p><a class="txt" href="https://mercertable.com" rel="noopener" target="_blank">実際のサイトを見る <span>&#8599;</span></a></section>
+<section class="cue work" data-at=".79,.825,.885,.915"><p class="no">( Selected Works &nbsp;&mdash;&nbsp; 02 )</p><h2>CREATE GROUP</h2><p class="pl"><span>Website</span><span class=on>Client Work</span></p><p class="d">「男に惚れろ。」を掲げたキャンペーンサイト。ホストクラブの世界観を、ハイブランド誌の文法で組んだ多ページ・エディトリアル。</p><a class="txt" href="https://create-group.co" rel="noopener" target="_blank">実際のサイトを見る <span>&#8599;</span></a></section>
+<section class="cue work" data-at=".925,.96,1.02,1.05"><p class="no">( Selected Works &nbsp;&mdash;&nbsp; 03 )</p><h2>Create Cinema</h2><p class="pl"><span>Brand Film</span><span class=on>Client Work</span></p><p class="d">1枚のトラック広告写真から、ブランドフィルムを起こす独自パイプライン。企画・生成・編集までワンストップ。</p><a class="txt" href="category-film.html#s-work-01">実績を見る <span>&#8599;</span></a></section>
+<section class="cue work" data-at="1.06,1.095,1.17,1.2"><p class="no">( Selected Works &nbsp;&mdash;&nbsp; 04 )</p><h2>APEX GROUP</h2><p class="pl"><span>App</span><span class=on>Client Work</span></p><p class="d">複数店舗を持つグループの、スタッフ専用アプリ。<br class="pc">デモ表示（数値は架空のサンプルデータ）</p><a class="txt" href="category-app.html#s-work-02">実績を見る <span>&#8599;</span></a></section>
+<section class="cue list" id="menu" data-at="1.367,1.388,1.578,1.602"><p class="no">( Services )</p><p class="hd">ひとつのブランドを動かす、6つの機能。</p><ol><li data-in="1.378"><a href="category-lp.html"><i>01</i><b>Website</b><span>店の顔になる、サイト。</span></a></li><li data-in="1.409"><a href="category-dashboard.html"><i>02</i><b>Dashboard</b><span>数字を、揃える手間だけ、消す。</span></a></li><li data-in="1.441"><a href="category-app.html"><i>03</i><b>App</b><span>必要な店にだけ。（オプション）</span></a></li><li data-in="1.472"><a href="category-film.html"><i>04</i><b>Brand Film</b><span>一枚の写真から、映像を起こす。</span></a></li><li data-in="1.504"><a href="category-photography.html"><i>05</i><b>Photography</b><span>素材そのものを、作る。</span></a></li><li data-in="1.536"><a href="category-pulse.html"><i>06</i><b>PULSE</b><span>なぜ動いたのかを、突き止める。</span></a></li></ol></section>
+<section class="cue say" data-at="1.663,1.703,1.763,1.798"><p class="no">( NO4 ATELIER )</p><p class="jp">「納品された日が、いちばん綺麗。」<br>そんな制作を、終わらせる。</p><p class="lead">サイト、数字のダッシュボード、映像、写真、毎月の診断。バラバラに発注していたものを、ひとつの窓口で作り、毎月、手を入れ続ける。</p><a class="txt" href="atelier.html">NO4 ATELIER <span>&#8599;</span></a></section>
+<section class="cue say" data-at="2.113,2.163,2.253,2.293"><p class="no">( PULSE )</p><p class="jp">数字の裏側を、突き止める。</p><p class="lead">「数字を見せる」だけでは終わらない。<br>なぜ動いたのかを絞り込み、次の一手まで提言する。</p><a class="txt" href="category-pulse.html">PULSE <span>&#8599;</span></a></section>
+<section class="cue last" id="contact" data-at="2.75,2.83,9,9"><p class="no">( Contact )</p><p class="tag">存在を、設計する。</p><p class="lead">まず、現状の相談を聞かせてください。</p><p class="acts"><a class="btn" href="https://lin.ee/t08TxwO" target="_blank" rel="noopener">まず、現状を相談する <span>&rarr;</span></a></p><a class="more" href="#index">( Works &#8595; )</a></section>
+</main><button id="play" type="button" aria-pressed="false">自動で見る</button><div class="road" aria-hidden="true"></div>
+<section class="index" id="index" aria-label="Works"><div class="in"><div class="ih"><p class="no">( Selected Works &nbsp;&middot;&nbsp; 2026 )</p><h2>Works.</h2></div>
+<article class="cat"><div class="ch"><i>01</i><h3><a href="category-lp.html">Website</a></h3><p>世界観を、誌面のように組む。企画・コピー・デザイン・実装まで一貫したエディトリアルサイト。</p><a class="txt" href="category-lp.html">実績を見る <span>&#8599;</span></a></div><div class="cw n6"><a class="card" href="category-lp.html#s-work-01"><span class="im"><img src="./w/mercer-PUgsLPep.webp" width="800" height="500" alt="" loading="lazy"></span><b>Mercer Table</b><em>Client Work</em><small>NY Gallery Bistro（大須）</small></a><a class="card" href="category-lp.html#s-work-02"><span class="im"><img src="./w/cg-rh4sNodD.webp" width="800" height="500" alt="" loading="lazy"></span><b>CREATE GROUP</b><em>Client Work</em><small>「男に惚れろ。」を掲げたキャンペーンサイト</small></a><a class="card" href="category-lp.html#s-work-03"><span class="im"><img src="./w/tobari-Ce--EkR7.webp" width="800" height="500" alt="" loading="lazy"></span><b>TOBARI</b><em>Concept Work</em><small>ドライヘッドスパ専門サロン（架空ブランド）</small></a><a class="card" href="category-lp.html#s-work-04"><span class="im"><img src="./w/latent-BoKWOknT.webp" width="800" height="500" alt="" loading="lazy"></span><b>LATENT</b><em>Concept Work</em><small>リアルタイム生成のインタラクティブ・ヒーロー（自主制作）</small></a><a class="card" href="category-lp.html#s-work-05"><span class="im"><img src="./w/curfew-DVnsUqqd.webp" width="800" height="500" alt="" loading="lazy"></span><b>CURFEW</b><em>Concept Work</em><small>架空エナジードリンクブランド</small></a><a class="card" href="category-lp.html#s-work-06"><span class="im"><img src="./w/vigil-CTf2EBFs.webp" width="800" height="500" alt="" loading="lazy"></span><b>VIGIL</b><em>Concept Work</em><small>架空フレグランスブランド</small></a></div></article>
+<article class="cat"><div class="ch"><i>02</i><h3><a href="category-dashboard.html">Dashboard</a></h3><p>数字を、リアルタイムで魅せる。売上・KPI・資産をライブで可視化するWebダッシュボード。</p><a class="txt" href="category-dashboard.html">実績を見る <span>&#8599;</span></a></div><div class="cw n2"><a class="card" href="category-dashboard.html#s-work-01"><span class="im"><img src="./w/exec-C45-Uz_v.webp" width="800" height="500" alt="" loading="lazy"></span><b>Executive Dashboard</b><em>Client Work</em><small>デモ表示（数値・店舗名は架空のサンプルデータ）</small></a><a class="card" href="category-dashboard.html#s-work-02"><span class="im"><img src="./w/capital-UChsYpIW.webp" width="800" height="500" alt="" loading="lazy"></span><b>MERIDIAN CAPITAL</b><em>Personal Project</em><small>デモ表示（保有銘柄・資産額は架空のサンプルデータ）</small></a></div></article>
+<article class="cat"><div class="ch"><i>03</i><h3><a href="category-app.html">App</a></h3><p>体験を、プロダクトに落とす。日々使われる、実用アプリケーション設計。</p><a class="txt" href="category-app.html">実績を見る <span>&#8599;</span></a></div><div class="cw n2"><a class="card" href="category-app.html#s-work-01"><span class="im"><img src="./w/caltrack-plIJe1YL.webp" width="800" height="500" alt="" loading="lazy"></span><b>CALTRACK</b><em>Personal Project</em><small>写真からAIが食事を自動解析</small></a><a class="card" href="category-app.html#s-work-02"><span class="im"><img src="./w/apex-DouoLWOF.webp" width="800" height="500" alt="" loading="lazy"></span><b>APEX GROUP</b><em>Client Work</em><small>グループのスタッフ専用アプリ。デモ表示（数値は架空のサンプルデータ）</small></a></div></article>
+<article class="cat"><div class="ch"><i>04</i><h3><a href="category-film.html">Brand Film</a></h3><p>一枚の写真から、映画を起こす。独自パイプラインによる企画・生成・編集までワンストップのシネマティック・ブランドフィルム。</p><a class="txt" href="category-film.html">実績を見る <span>&#8599;</span></a></div><div class="cw n1"><a class="card" href="category-film.html#s-work-01"><span class="im"><img src="./w/cinema-lhagFoDE.webp" width="1080" height="675" alt="" loading="lazy"></span><b>Create Cinema</b><em>Client Work</em><small>大型モニター / リール / 広告に展開</small></a></div></article>
+<article class="cat"><div class="ch"><i>05</i><h3><a href="category-photography.html">Photography</a></h3><p>レンズが、世界観を焼き付ける。カメラマンによる実写エディトリアル撮影。ライティング・スタイリングまでディレクション込み。</p><a class="txt" href="category-photography.html">実績を見る <span>&#8599;</span></a></div><div class="cw n1"><a class="card" href="category-photography.html#s-work-01"><span class="im"><img src="./w/after-8f2rbdUu.webp" width="1023" height="639" alt="" loading="lazy"></span><b>After Hours</b><em>Client Work</em><small>カメラマンによる実写（AI生成不使用）</small></a></div></article>
+<article class="cat"><div class="ch"><i>06</i><h3><a href="category-pulse.html">PULSE</a></h3><p>数字の裏側を、突き止める。GA4・GBP・口コミを横断して読む、月次診断サービス。</p><a class="txt" href="category-pulse.html">実績を見る <span>&#8599;</span></a></div><div class="cw n1"><a class="card" href="category-pulse.html#s-work-01"><span class="im"><img src="./w/pulse-CNyLQASs.webp" width="800" height="500" alt="" loading="lazy"></span><b>TERRACE EIGHT</b><em>Ongoing Service</em><small>デモ表示（ブランド名・数値は架空のサンプルデータ）</small></a></div></article>
+<a class="at" href="atelier.html"><i>N&deg;01.5</i><b>NO4 ATELIER.</b><span>サイト、数字のダッシュボード、映像、写真、毎月の診断。バラバラに発注していたものを、ひとつの窓口で作り、毎月、手を入れ続ける。</span><em>&#8599;</em></a>
+<footer class="end"><img src="./w/mark-lM-yjpMs.png" width="80" height="80" alt=""><p class="mk">No4.<span>DesignClub</span></p><p class="tg">存在を、設計する。</p><p class="acts"><a class="btn" href="https://lin.ee/t08TxwO" target="_blank" rel="noopener">まず、現状を相談する <span>&rarr;</span></a></p><p class="ln">LINE公式 @380wttrb</p><p class="ft">&copy; 2026 No4.DesignClub &mdash; Selected Works</p></footer></div></section></body></html>

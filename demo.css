@@ -1,0 +1,11 @@
+/* 見本ページをスマホの幅に合わせる（元はパソコン幅で固定）。下は「戻る」に隠れないための余白 */
+body{padding-bottom:84px!important}
+@media(max-width:900px){
+ body{min-width:0!important;overflow-x:clip!important}.wrap{padding:28px 18px 40px!important}
+ header{flex-wrap:wrap;gap:14px}.brand{min-width:0;padding:0}.brand h1{font-size:clamp(24px,7.4vw,34px)!important;letter-spacing:.1em!important}
+ .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.kpi{padding:18px 16px!important}.kpi .value{font-size:clamp(19px,5.6vw,30px)!important}
+ .chart-grid,.val-grid,.nisa-grid,.health-grid{grid-template-columns:minmax(0,1fr)!important}.sec-title{flex-wrap:wrap}
+ .glass{min-width:0;max-width:100%}.holdings,.table-wrap{overflow-x:auto}table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+@media(max-width:900px){table:not(.metric-table) td,table:not(.metric-table) th{white-space:nowrap}canvas{max-width:100%!important}}
+@media(max-width:900px){.asof{text-align:left!important}.spark-row svg{min-width:0;max-width:130px!important}.spark-row{gap:8px}}

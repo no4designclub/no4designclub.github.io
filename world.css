@@ -1,0 +1,40 @@
+/* NO4：3Dの世界に合わせる上書き。文章と骨組みは元のHPのまま、金を鈍い銀に、背景を3Dの場面に替える */
+:root{--bg:#050506;--bg-soft:#0e0f11;--gold:#c0c4cb;--gold-hi:#f5f4f1;--gold-soft:rgba(192,196,203,.55);--gold-line:rgba(192,196,203,.34);--cream-2:#cfd1d6;--text:#f5f4f1;--muted:#cfd1d6;--faint:#9a9ea6;--line:rgba(245,244,241,.14)}
+html{background:#050506}body,body.noir-top,body:not(.noir-top){background:#050506;color:#f5f4f1}body:not(.noir-top)::after,.gold-particles{display:none}::selection{background:#c0c4cb;color:#0b0c0e}
+.topbar,.noir-top .topbar{padding:0 32px;height:72px;background:linear-gradient(#050506f5,#050506b8);border-bottom:1px solid #ffffff14;backdrop-filter:none}.topbar .mark{font-size:17px;letter-spacing:0;color:#f5f4f1;gap:0;min-height:44px}.topbar .mark b{color:inherit;opacity:.72;font-weight:500}.topbar .mark-icon{height:20px;margin-right:9px;filter:brightness(2.4)}
+.topbar .back,.noir-top .topbar .back{font-size:12px;letter-spacing:.06em;color:#d9dadd;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.cat-hero,body.noir-top .cat-hero,.hero-noir{min-height:92vh;min-height:92svh;background:linear-gradient(90deg,#050506d9 8%,#05050659 52%,#05050614),linear-gradient(#05050666,#05050600 30%,#05050600 62%,#050506),var(--plate) center/cover no-repeat}
+.hero-noir .hero-bg,.hero-noir .hero-scrim{display:none}.cat-hero .wrap,.hero-noir .wrap{width:100%}
+.cat-hero .no{letter-spacing:.06em;font-size:14px}body.noir-top .cat-hero .fine,body.noir-top .cat-hero .count,.hero-noir .fine-line{color:#d2d4d9}.cat-hero .count{font-size:12px;letter-spacing:.12em}
+body.noir-top .work,.work{background:transparent}.tag-pill{font-size:11px;letter-spacing:.16em}.tag-pill.gold-tag{background:#e3e5e9;color:#0b0c0e;border-color:#e3e5e9}
+.work .idx,.atl-pillar .idx,.atl-pillar.optional .idx{background:none;box-shadow:none;border:1px solid var(--gold-line);color:#e3e5e9}
+body.noir-top .work li.note,body.noir-top .cap-row,body.noir-top .case-meta .k,.case-results .label,.case-next .lbl{color:#a9adb5}.cap-row,.case-meta .k,.case-results .label,.case-next .lbl,.atl-compare-label,.atl-vs-th,.atl-timeline-cols .lbl{font-size:11px;letter-spacing:.14em;color:#b4b7be}
+.browser,.phone,.film{box-shadow:0 40px 90px -35px #000,0 0 0 1px #c0c4cb1f}.browser::before,.browser::after,.phone::before,.phone::after,.film::before,.film::after{display:none}
+/* 背景は画面に留めた1枚。幕も1枚だけにして、見出しと表の境に帯が出ないようにする */
+.dark-journey{overflow:clip}.dark-journey::before{display:block;position:sticky;inset:auto;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;background:linear-gradient(#050506d9,#050506d9),var(--plate) var(--pos,50%) center/cover no-repeat}
+.dark-journey .statement::after,.dark-journey .band::after{background:none}.dark-journey>section{z-index:1}.atl-vs::before{background:none}
+.pp-cta .placeholder-note{display:block;color:#d9dadd;opacity:1;font-size:13px}
+.atl-gold-cta h2,.atl-gold-cta .desc,.band h2{text-wrap:balance;word-break:auto-phrase}
+.cat-hero .tag,.hero-noir .tag,.band .sub{text-wrap:pretty;word-break:auto-phrase}
+.atl-vs-row .them{color:#c1c4ca}.atl-compare-hub{background:#c0c4cb17}.atl-pillar.optional{opacity:1}
+.atl-gold-cta{background:linear-gradient(160deg,#d9dce1,#b3b7bf)}.atl-gold-cta .lbl,.atl-gold-cta .desc,.atl-contact-block,.atl-gold-cta .foot{color:#24262a}.atl-btn-primary{border-radius:0;letter-spacing:.08em;font-size:14px}.atl-btn-secondary{font-size:13px;letter-spacing:.06em}
+.back-band .to-hub,.back-band .to-atelier{letter-spacing:.08em;min-height:44px;color:#d9dadd}.back-band .to-atelier:hover{color:#fff}
+.scroll-cue{letter-spacing:.06em;font-size:12px;color:#d2d4d9}.scroll-cue::before{background:currentColor}
+a:focus-visible,button:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+@media(max-width:900px){.topbar,.noir-top .topbar{padding:0 20px;height:64px}.cat-hero,body.noir-top .cat-hero,.hero-noir{background:linear-gradient(#05050680,#05050640 34%,#050506c7 74%,#050506),var(--plate) var(--pos,62%) center/cover no-repeat;justify-content:flex-end;padding-bottom:70px}}
+@media(max-width:374px){.topbar,.noir-top .topbar{padding:0 16px}.topbar .mark{font-size:14px}}
+.thumb img{filter:grayscale(1) contrast(1.05)}
+.side-nav .dot:focus-visible::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.js .reveal,.js .reveal.reveal-headline,.js .reveal.reveal-left{filter:none;transform:none;transition:none;opacity:1}}
+/* 戻るボタン（全ページ共通・左上） */
+.topbar .tl,.topbar .tr{display:flex;align-items:center;gap:22px;pointer-events:auto}.topbar .bk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #f5f4f159;color:#f5f4f1;font:500 14px/1 var(--sans);letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}.topbar .bk i{font-style:normal}.topbar .bk:hover{background:#f5f4f1;color:#0b0c0e}
+.topbar .ln{display:inline-flex;align-items:center;min-height:44px;color:#d9dadd;font:400 12px/1 var(--sans);letter-spacing:.06em;text-decoration:none}.topbar .ln:hover{color:#fff}
+@media(max-width:700px){.topbar .back,.noir-top .topbar .back{display:none}.topbar .tl{gap:14px}.topbar .bk{padding:0 13px}}
+/* 押せる範囲：指で押せる44px。見た目の線の位置は変えない */
+.live-link,.atl-btn-secondary{position:relative}.live-link::before,.atl-btn-secondary::before{content:"";position:absolute;inset:-9px -6px}.side-nav{gap:0}.side-nav .dot{margin:8px 0}.side-nav .dot::before{content:"";position:absolute;inset:-9px -14px}
+.pp-cta .placeholder-note{display:inline-flex;align-items:center;min-height:44px}.pp-cta .btn-primary{display:table;margin-left:auto;margin-right:auto}
+.film .cap,.film span,.film small{font-size:11px}.foot{font-size:11px}
+
+/* Bodoni の極細の線が消えて「No4」が「No1」に見えないよう、同じ書体の「小さい文字用の形」を使う */
+*{font-variation-settings:"opsz" 8!important}h1,h1 *,.index h2,.at b,.mk,.mk *{font-variation-settings:"opsz" 22!important}h2,h3,h4,.tag,h2 *,h3 *,h4 *{font-variation-settings:"opsz" 15!important}
+.case-type-sample,.case-type-sample *{font-variation-settings:normal!important}

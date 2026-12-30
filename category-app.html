@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App — No4.DesignClub</title>
+<title>App — No4.DesignClub</title><link rel="icon" href="assets/brand/no4-mark.png"><meta property="og:type" content="website"><meta property="og:title" content="App — No4.DesignClub"><meta property="og:url" content="https://no4designclub.github.io/category-app.html"><meta property="og:image" content="https://no4designclub.github.io/w/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="体験を、プロダクトに落とす。日々使われる、実用アプリケーション設計。"><meta name="description" content="体験を、プロダクトに落とす。日々使われる、実用アプリケーション設計。">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@100;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="world.css"><style>:root{--plate:url(w/app.webp);--pos:50%}</style>
 </head>
 <body class="noir-top">
 
 <header class="topbar">
-  <a class="mark" href="index.html"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</a>
-  <a class="back" href="index.html"><span>&#8592;</span> All Categories</a>
+  <div class="tl"><a class="bk" data-back href="index.html#index"><i aria-hidden="true">&#8592;</i> 戻る</a><a class="mark" href="index.html"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</a></div>
+  <div class="tr"><a class="back" href="index.html#index"><span>&#8592;</span> All Categories</a><a class="ln" href="https://lin.ee/t08TxwO" target="_blank" rel="noopener">LINE</a></div>
 </header>
 
 <nav class="side-nav">
@@ -56,7 +57,7 @@
       <div class="stage center">
         <div class="phone">
           <div class="notch"></div>
-          <div class="screen" style="--pvh:620px"><img src="assets/caltrack/mobile.png" width="390" height="844" alt="CALTRACK アプリ画面" loading="lazy"></div>
+          <div class="screen" style="--pvh:620px"><img src="assets/caltrack/mobile.webp" width="390" height="844" alt="CALTRACK アプリ画面" loading="lazy"></div>
         </div>
       </div>
       <div class="cap-row" style="max-width:520px;margin-left:auto;margin-right:auto"><span>iOS / Web App</span><span class="dotline"></span><span>Light UI</span></div>
@@ -75,7 +76,7 @@
           <li>達成率を可視化するGROUP GOAL</li>
           <li>週間ランキング・イベント管理</li>
           <li>権限別の管理者入力フォーム</li>
-          <li>Next.js + Supabase、PWA対応</li>
+          <li>Next.js + Supabase、PWA対応</li><li class="note">デモ表示（数値は架空のサンプルデータ）</li>
         </ul>
       </div>
     </div>
@@ -83,7 +84,7 @@
       <div class="stage center">
         <div class="phone">
           <div class="notch"></div>
-          <div class="screen" style="--pvh:620px"><img src="assets/cg-app-demo/mobile.png" width="520" height="583" alt="APEX GROUP APP ホーム画面" loading="lazy"></div>
+          <div class="screen" style="--pvh:620px"><img src="assets/cg-app-demo/mobile.webp" width="520" height="583" alt="APEX GROUP APP ホーム画面" loading="lazy"></div>
         </div>
       </div>
       <div class="cap-row" style="max-width:520px;margin-left:auto;margin-right:auto"><span>iOS / Android PWA</span><span class="dotline"></span><span>Dark UI</span></div>
@@ -93,10 +94,10 @@
 </div>
 
 <section class="back-band">
-  <a class="to-hub" href="index.html">&#8592; Back to All Categories</a>
+  <a class="to-hub" href="index.html#index">&#8592; Back to All Categories</a>
   <a class="to-atelier" href="atelier.html">NO4 ATELIER &#8599;</a>
 </section>
 
-<script src="common.js"></script>
-</body>
+<script onerror="document.documentElement.classList.remove('js')" src="common.js"></script>
+<script src="back.js"></script></body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TERRACE EIGHT — PULSE Monthly Report</title>
+<title>TERRACE EIGHT — PULSE Monthly Report</title><link rel="icon" href="../assets/brand/no4-mark.png"><meta property="og:type" content="website"><meta property="og:title" content="TERRACE EIGHT — PULSE Monthly Report"><meta property="og:url" content="https://no4designclub.github.io/demo/pulse-sample-report.html"><meta property="og:image" content="https://no4designclub.github.io/w/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
   :root{
@@ -16,12 +16,12 @@
     --red:#ff5c7a;
     --text:#e8e6e1;
     --sub:#8a93a6;
-    --serif:'EB Garamond',Georgia,'Times New Roman',serif;
-    --sans:'Noto Sans JP','Yu Gothic UI','Hiragino Sans',sans-serif;
+    --serif:'Bodoni Moda','Zen Old Mincho','Hiragino Mincho ProN',serif;
+    --sans:'Zen Old Mincho','Hiragino Mincho ProN',serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{
-    background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;
+    background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:500;
     min-width:1100px;overflow-x:auto;
     background-image:
       radial-gradient(ellipse 900px 500px at 15% -5%, rgba(196,151,74,.09), transparent 60%),
@@ -31,13 +31,13 @@
   .wrap{max-width:1200px;margin:0 auto;padding:48px 40px 80px}
   header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px}
   .brand h1{
-    font-family:var(--serif);font-size:30px;font-weight:400;letter-spacing:.22em;
+    font-family:var(--serif);font-size:30px;font-weight:500;letter-spacing:.22em;
     background:linear-gradient(120deg,#f0e2c4 0%,var(--gold) 45%,#8a6a34 100%);
     -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   }
   .brand p{font-size:11px;letter-spacing:.38em;color:var(--sub);margin-top:6px;text-transform:uppercase}
   .asof{font-size:12px;color:var(--sub);letter-spacing:.1em;text-align:right}
-  .asof b{color:var(--gold);font-weight:400}
+  .asof b{color:var(--gold);font-weight:500}
   .disclaimer{
     margin:22px 0 40px;padding:12px 18px;border:1px solid var(--panel-border);border-radius:8px;
     font-size:11px;color:var(--sub);letter-spacing:.05em;background:rgba(196,151,74,.05);
@@ -82,7 +82,8 @@
   .foot{margin-top:60px;text-align:center;font-size:11px;letter-spacing:.2em;color:var(--sub);text-transform:uppercase}
   .foot b{color:var(--gold)}
 </style>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../demo.css"></head>
 <body>
 <div class="wrap">
 
@@ -100,9 +101,9 @@
     <div class="sec-title">Summary <span class="jp">今月のサマリー</span></div>
     <div class="glass summary">
       <ul>
-        <li>総流入は前月比+18%。特にInstagram経由の直接流入が急増し、投稿からの導線が機能している</li>
-        <li>7月中旬、GBP（Googleビジネスプロフィール）の検索表示回数が一時的に急落。原因を特定し月末までに回復</li>
-        <li>直帰率は改善傾向。メニューページへの導線強化が効果を出し始めている</li>
+        <li>利用者数（Users）は前月比+18.4%。Instagramのプロフィールに置いた計測用リンクからの流入が増えた</li>
+        <li>7月中旬、GBP（Googleビジネスプロフィール）の検索表示回数が一時的に急落。口コミへの返信を再開し、月末にかけて回復</li>
+        <li>直帰率は改善傾向。メニューページへの導線を強めた時期と重なる</li>
       </ul>
     </div>
   </div>
@@ -123,14 +124,15 @@
     <div class="sec-title">Anomaly Detected <span class="jp">異常検知</span></div>
     <div class="glass anomaly">
       <div class="tag">Alert — GBP Impressions</div>
-      <p>7/12〜7/19の週、GBP検索表示回数が前週比-31%まで落ち込む異常を検知。同時期にクチコミへの返信対応が10日間滞っていたことが判明し、Googleのローカル検索ランキングへの影響が疑われる。</p>
+      <p>7/15〜7/21の週、GBP検索表示回数が前週比-31%まで落ち込む異常を検知。同じ時期に、クチコミへの返信が10日間滞っていた。関連があるかを、返信を再開したあとの数字で確かめる。</p>
     </div>
   </div>
 
   <div class="sec">
     <div class="sec-title">Diagnosis <span class="jp">診断</span></div>
     <div class="glass diag">
-      <p>GA4だけを見ていると「サイト流入は伸びている」という一面的な結論で終わってしまう。GBP・口コミ対応状況・GA4を横断して照らし合わせたところ、クチコミ返信の停滞とGBP表示回数の急落が時期的に一致していることが分かった。単一の数値ではなく、複数のデータソースを重ねて初めて見える相関だった。</p>
+      <p>GA4だけを見ていると「サイト流入は伸びている」という一面的な結論で終わってしまう。GBP・口コミ対応状況・GA4を横断して照らし合わせたところ、クチコミ返信の停滞とGBP表示回数の急落が時期的に一致していることが分かった。単一の数値ではなく、複数のデータを重ねて、はじめて見える重なりだった。</p>
+      <p style="margin-top:12px"><b>見立ての確度：低</b> — 時期は重なるが、因果はまだ確かめていない。</p>
     </div>
   </div>
 
@@ -138,9 +140,9 @@
     <div class="sec-title">Recommended Actions <span class="jp">改善提言</span></div>
     <div class="glass actions">
       <ol>
-        <li><b>クチコミ返信を48時間以内ルール化。</b>返信の即応性がGoogleのローカルSEO評価に直結している可能性が高い</li>
-        <li><b>Instagramプロフィールの予約リンクを最上部に固定。</b>ダイレクト流入の多くがInstagram経由と判明したため、導線をさらに強化する</li>
-        <li><b>月次でGBP・GA4・口コミの3点セットを必ず横断チェック。</b>単一指標では見えない相関を毎月拾う運用に</li>
+        <li><b>クチコミ返信を48時間以内ルール化。</b>返信の停滞と表示の減少が重なったため、来月の数字で関連を確かめる</li>
+        <li><b>Instagramプロフィールの予約リンクを最上部に固定。</b>計測用リンクからの流入が増えたため、導線をさらに強める</li>
+        <li><b>月次でGBP・GA4・口コミの3点セットを必ず横断チェック。</b>1つの数字では見えない重なりを、毎月拾う</li>
       </ol>
     </div>
   </div>
@@ -156,14 +158,15 @@
 </div>
 
 <script>
+if(!window.Chart){window.Chart=class{destroy(){}};Chart.defaults={font:{}}} // グラフの部品が届かなくても、数字と表は出す
 const ctx = document.getElementById('trendChart');
 new Chart(ctx, {
   type: 'line',
   data: {
-    labels: ['7/1','7/8','7/15','7/22','7/29'],
+    labels: ['7/1〜7','7/8〜14','7/15〜21','7/22〜28'],
     datasets: [{
-      label: 'GBP検索表示',
-      data: [7480, 7120, 5210, 5860, 7350],
+      label: 'GBP検索表示（7日ごと・7/29〜31を除く）',
+      data: [1530, 1500, 1035, 1440],
       borderColor: '#c4974a',
       backgroundColor: 'rgba(196,151,74,.12)',
       tension: .35,
@@ -175,7 +178,7 @@ new Chart(ctx, {
   options: {
     responsive: true,
     maintainAspectRatio: false,
-    plugins: { legend: { labels: { color: '#e8e6e1', font: { family: 'Noto Sans JP' } } } },
+    plugins: { legend: { labels: { color: '#e8e6e1', font: { family: 'Zen Old Mincho' } } } },
     scales: {
       x: { ticks: { color: '#8a93a6' }, grid: { color: 'rgba(255,255,255,.05)' } },
       y: { ticks: { color: '#8a93a6' }, grid: { color: 'rgba(255,255,255,.05)' } }
@@ -183,5 +186,5 @@ new Chart(ctx, {
   }
 });
 </script>
-</body>
+<a data-back href="../category-pulse.html#s-work-01" style="position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;background:#050506f2;color:#f5f4f1;border:1px solid #f5f4f166;font:500 14px/1 'Zen Old Mincho','Hiragino Mincho ProN',serif;letter-spacing:.04em;text-decoration:none">&#8592; 戻る</a><script src="../back.js"></script></body>
 </html>

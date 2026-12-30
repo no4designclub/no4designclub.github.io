@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard — No4.DesignClub</title>
+<title>Dashboard — No4.DesignClub</title><link rel="icon" href="assets/brand/no4-mark.png"><meta property="og:type" content="website"><meta property="og:title" content="Dashboard — No4.DesignClub"><meta property="og:url" content="https://no4designclub.github.io/category-dashboard.html"><meta property="og:image" content="https://no4designclub.github.io/w/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="数字を、リアルタイムで魅せる。売上・KPI・資産をライブで可視化するWebダッシュボード。"><meta name="description" content="数字を、リアルタイムで魅せる。売上・KPI・資産をライブで可視化するWebダッシュボード。">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+JP:wght@100;300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Zen+Old+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="world.css"><style>:root{--plate:url(w/dash.webp);--pos:50%}</style>
 </head>
 <body class="noir-top">
 
 <header class="topbar">
-  <a class="mark" href="index.html"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</a>
-  <a class="back" href="index.html"><span>&#8592;</span> All Categories</a>
+  <div class="tl"><a class="bk" data-back href="index.html#index"><i aria-hidden="true">&#8592;</i> 戻る</a><a class="mark" href="index.html"><img class="mark-icon" src="assets/brand/no4-mark.png" alt="">No<b>4.</b>DesignClub</a></div>
+  <div class="tr"><a class="back" href="index.html#index"><span>&#8592;</span> All Categories</a><a class="ln" href="https://lin.ee/t08TxwO" target="_blank" rel="noopener">LINE</a></div>
 </header>
 
 <nav class="side-nav">
@@ -42,25 +43,25 @@
       <div>
         <div class="tags"><span class="tag-pill">Dashboard</span><span class="tag-pill gold-tag">Client Work</span></div>
         <h3 class="serif">Executive Dashboard</h3>
-        <p class="concept">ホストクラブグループの継続案件。売上・KPIをリアルタイムで可視化し、幹部がスマホから即確認できるWebダッシュボード。LPで終わらない付き合い。</p>
+        <p class="concept">ホストクラブグループの継続案件。毎月の売上・KPIを1画面にまとめ、幹部がスマホからいつでも確認できるWebダッシュボード。サイトを作って終わらない付き合い。</p>
         <ul>
-          <li>グループ / 店舗別売上をリアルタイム集計</li>
+          <li>グループ / 店舗別の売上を毎月集計</li>
           <li>達成率・KPIを一目で把握</li>
           <li>スマホから即確認できるWeb運用</li>
-          <li>数値更新は即時反映</li>
+          <li>月ごとの推移と前月比を表示</li>
           <li class="note">デモ表示（数値・店舗名は架空のサンプルデータ）</li>
         </ul>
-        <a class="live-link" href="demo/lume-group-dashboard.html" target="_blank" rel="noopener">実際に操作してみる <span>&#8599;</span></a>
+        <a class="live-link" href="demo/lume-group-dashboard.html">実際に操作してみる <span>&#8599;</span></a>
       </div>
     </div>
     <div class="reveal">
       <div class="stage">
         <div class="browser grow">
           <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><b>lume-group</b> / dashboard</span></div>
-          <div class="viewport fit"><img src="assets/cg-dashboard/overview.png" width="1400" height="400" alt="Executive Dashboard 幹部ダッシュボード 集計ビュー" loading="lazy"></div>
+          <div class="viewport fit"><img src="assets/cg-dashboard/overview.webp" width="1400" height="440" alt="Executive Dashboard 幹部ダッシュボード 集計ビュー" loading="lazy"></div>
         </div>
       </div>
-      <div class="cap-row"><span>Live KPI · Aggregated view</span><span class="dotline"></span><span>Real-time</span></div>
+      <div class="cap-row"><span>Monthly KPI · Aggregated view</span><span class="dotline"></span><span>Monthly</span></div>
     </div>
   </section>
 
@@ -71,21 +72,21 @@
       <div>
         <div class="tags"><span class="tag-pill">Dashboard</span><span class="tag-pill muted">Personal Project</span></div>
         <h3 class="serif">MERIDIAN CAPITAL</h3>
-        <p class="concept">外部金融API連携のプライベート・ウェルス分析UI。機関投資家級のバリュエーション分析を、ダーク×ゴールドの静かな高級感で。</p>
+        <p class="concept">外部金融API連携のプライベート・ウェルス分析UI。PER・PBR・DCFまで見渡せる分析を、ダーク×ゴールドの静かな高級感で。</p>
         <ul>
-          <li>外部金融APIとのリアルタイム連携</li>
-          <li>機関投資家級のバリュエーション分析</li>
+          <li>外部金融APIとの連携</li>
+          <li>PER・PBR・DCFなどを1画面で確認</li>
           <li>ダーク×ゴールドのデータ可視化</li>
-          <li class="note">デモ表示（保有銘柄・資産額は架空のサンプルデータ、株価分析部分は実データ）</li>
+          <li class="note">デモ表示（銘柄・資産額・分析はすべて架空のサンプルデータ）</li>
         </ul>
-        <a class="live-link" href="demo/meridian-capital-dashboard.html" target="_blank" rel="noopener">実際に操作してみる <span>&#8599;</span></a>
+        <a class="live-link" href="demo/meridian-capital-dashboard.html">実際に操作してみる <span>&#8599;</span></a>
       </div>
     </div>
     <div class="reveal">
       <div class="stage">
         <div class="browser grow">
           <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url"><b>meridian</b> / capital</span></div>
-          <div class="viewport" style="--vh:640px"><img src="assets/capital/overview.png" width="1440" height="700" alt="MERIDIAN CAPITAL ダッシュボード" loading="lazy"></div>
+          <div class="viewport" style="--vh:640px"><img src="assets/capital/overview.webp" width="1440" height="700" alt="MERIDIAN CAPITAL ダッシュボード" loading="lazy"></div>
         </div>
       </div>
       <div class="cap-row"><span>Private Wealth Dashboard</span><span class="dotline"></span><span>Data-driven UI</span></div>
@@ -95,10 +96,10 @@
 </div>
 
 <section class="back-band">
-  <a class="to-hub" href="index.html">&#8592; Back to All Categories</a>
+  <a class="to-hub" href="index.html#index">&#8592; Back to All Categories</a>
   <a class="to-atelier" href="atelier.html">NO4 ATELIER &#8599;</a>
 </section>
 
-<script src="common.js"></script>
-</body>
+<script onerror="document.documentElement.classList.remove('js')" src="common.js"></script>
+<script src="back.js"></script></body>
 </html>
